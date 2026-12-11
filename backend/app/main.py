@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import auth_router, events_router
+from app.routers import auth_router, bookings_router, events_router
 
 app = FastAPI(title="Evently API")
 
@@ -16,6 +16,7 @@ app.add_middleware(
 
 app.include_router(auth_router)
 app.include_router(events_router)
+app.include_router(bookings_router)
 
 
 @app.get("/api/health")

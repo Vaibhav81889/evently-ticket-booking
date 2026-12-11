@@ -1,4 +1,5 @@
 from app.services.auth_service import login_user, register_user
+from app.services.booking_service import book_tickets
 from app.services.event_service import (
     create_event,
     delete_event,
@@ -8,6 +9,7 @@ from app.services.event_service import (
 )
 
 __all__ = [
+    "book_tickets",
     "create_event",
     "delete_event",
     "list_upcoming_events",
