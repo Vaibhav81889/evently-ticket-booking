@@ -4,8 +4,11 @@ from pathlib import Path
 import pytest
 from dotenv import load_dotenv
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
+
+from app.core.config import normalize_postgres_url
+from app.core.database import Base
 
 # Load backend/.env without ever printing or logging its values.
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
@@ -15,15 +18,15 @@ def _get_test_database_url() -> str:
     url = os.getenv("TEST_DATABASE_URL")
     if not url:
         raise RuntimeError("TEST_DATABASE_URL must be set in backend/.env for pytest.")
-    for prefix in ("postgresql+psycopg://", "postgresql://", "postgres://"):
-        if url.startswith(prefix):
-            return "postgresql+psycopg2://" + url[len(prefix) :]
-    return url
+    return normalize_postgres_url(url)
 
 
 @pytest.fixture(scope="session")
 def test_engine():
+    import app.models  # noqa: F401 - ensure all SQLAlchemy models are registered
+
     engine = create_engine(_get_test_database_url(), pool_pre_ping=True)
+    Base.metadata.create_all(bind=engine)
     yield engine
     engine.dispose()
 
@@ -38,6 +41,14 @@ def db_session(test_engine):
         yield session
     finally:
         session.close()
+        table_names = [table.name for table in reversed(Base.metadata.sorted_tables)]
+        if table_names:
+            with test_engine.begin() as conn:
+                conn.execute(
+                    text(
+                        f"TRUNCATE TABLE {', '.join(table_names)} RESTART IDENTITY CASCADE"
+                    )
+                )
 
 
 @pytest.fixture()
