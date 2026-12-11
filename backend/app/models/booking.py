@@ -11,7 +11,7 @@ from sqlalchemy import (
     String,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
 
@@ -42,3 +42,5 @@ class Booking(Base):
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, default="confirmed", server_default="confirmed"
     )
+
+    event = relationship("Event")
