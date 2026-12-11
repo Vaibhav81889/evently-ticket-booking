@@ -109,3 +109,23 @@ def cancel_booking(db: Session, *, user_id: int, booking_id: int) -> Booking:
     db.commit()
     db.refresh(booking)
     return booking
+
+
+def list_all_bookings(
+    db: Session,
+    *,
+    event_id: int | None = None,
+    booking_status: str | None = None,
+) -> list[Booking]:
+    """Return all bookings across users for admin overview, with optional filters."""
+    stmt = select(Booking).options(
+        joinedload(Booking.user),
+        joinedload(Booking.event),
+    )
+    if event_id is not None:
+        stmt = stmt.where(Booking.event_id == event_id)
+    if booking_status is not None:
+        stmt = stmt.where(Booking.status == booking_status)
+
+    stmt = stmt.order_by(Booking.booked_at.desc(), Booking.id.desc())
+    return list(db.execute(stmt).scalars().all())

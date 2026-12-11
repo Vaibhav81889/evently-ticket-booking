@@ -33,3 +33,15 @@ class BookingEventSummary(BaseModel):
 
 class BookingWithEventResponse(BookingResponse):
     event: BookingEventSummary
+
+
+class BookingUserSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    email: str
+
+
+class AdminBookingResponse(BookingWithEventResponse):
+    user: BookingUserSummary

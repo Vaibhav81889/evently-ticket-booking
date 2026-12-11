@@ -9,6 +9,7 @@ from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
 from app.models.user import User
 from app.schemas.event import (
+    AddSeatsRequest,
     EventCreate,
     EventResponse,
     EventSearchParams,
@@ -88,3 +89,15 @@ def delete_event(
     _: User = Depends(require_admin),
 ) -> None:
     event_service.delete_event(db, event_id)
+
+
+@router.patch(
+    "/{event_id}/seats", response_model=EventResponse, status_code=status.HTTP_200_OK
+)
+def add_event_seats(
+    event_id: int,
+    payload: AddSeatsRequest,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
+) -> EventResponse:
+    return event_service.add_event_seats(db, event_id, payload.additional_seats)

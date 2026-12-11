@@ -43,4 +43,5 @@ class Booking(Base):
         String(20), nullable=False, default="confirmed", server_default="confirmed"
     )
 
+    user = relationship("User")
     event = relationship("Event")

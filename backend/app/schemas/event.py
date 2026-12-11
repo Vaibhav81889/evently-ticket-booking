@@ -65,6 +65,10 @@ class EventUpdate(EventCreate):
     pass
 
 
+class AddSeatsRequest(BaseModel):
+    additional_seats: StrictInt = Field(..., ge=1)
+
+
 class EventResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

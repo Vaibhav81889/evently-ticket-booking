@@ -118,3 +118,21 @@ def delete_event(db: Session, event_id: int) -> None:
     event = _get_event_or_404(db, event_id)
     db.delete(event)
     db.commit()
+
+
+def add_event_seats(db: Session, event_id: int, additional_seats: int) -> Event:
+    """Atomically increment seats_available for an event with a row lock."""
+    event = db.execute(
+        select(Event).where(Event.id == event_id).with_for_update()
+    ).scalar_one_or_none()
+    if event is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Event with id {event_id} not found.",
+        )
+
+    event.seats_available += additional_seats
+    event.updated_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(event)
+    return event

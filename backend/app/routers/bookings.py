@@ -1,10 +1,13 @@
-from fastapi import APIRouter, Depends, status
+from typing import Literal
+
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.security import get_current_user
+from app.core.security import get_current_user, require_admin
 from app.models.user import User
 from app.schemas.booking import (
+    AdminBookingResponse,
     BookingCreate,
     BookingResponse,
     BookingWithEventResponse,
@@ -59,4 +62,24 @@ def cancel_my_booking(
         db,
         user_id=current_user.id,
         booking_id=booking_id,
+    )
+
+
+@router.get(
+    "/bookings",
+    response_model=list[AdminBookingResponse],
+    status_code=status.HTTP_200_OK,
+)
+def list_all_bookings(
+    event_id: int | None = Query(default=None),
+    status_filter: Literal["confirmed", "cancelled"] | None = Query(
+        default=None, alias="status"
+    ),
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
+) -> list[AdminBookingResponse]:
+    return booking_service.list_all_bookings(
+        db,
+        event_id=event_id,
+        booking_status=status_filter,
     )
