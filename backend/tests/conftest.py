@@ -66,3 +66,42 @@ def client(db_session):
     with TestClient(app) as test_client:
         yield test_client
     app.dependency_overrides.clear()
+
+
+@pytest.fixture()
+def user_headers(client) -> dict[str, str]:
+    reg_resp = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Regular User",
+            "email": "regular@example.com",
+            "password": "StrongPassword123",
+        },
+    )
+    assert reg_resp.status_code == 201, reg_resp.text
+    login_resp = client.post(
+        "/api/auth/login",
+        json={"email": "regular@example.com", "password": "StrongPassword123"},
+    )
+    assert login_resp.status_code == 200, login_resp.text
+    token = login_resp.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture()
+def admin_headers(db_session, client) -> dict[str, str]:
+    from scripts.seed_admin import seed_admin
+
+    seed_admin(
+        db_session,
+        name="Admin User",
+        email="admin@example.com",
+        password="AdminPassword123",
+    )
+    login_resp = client.post(
+        "/api/auth/login",
+        json={"email": "admin@example.com", "password": "AdminPassword123"},
+    )
+    assert login_resp.status_code == 200, login_resp.text
+    token = login_resp.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
