@@ -4,5 +4,13 @@ from app.schemas.auth import (
     TokenResponse,
     UserResponse,
 )
+from app.schemas.event import EventCreate, EventResponse
 
-__all__ = ["LoginRequest", "RegisterRequest", "TokenResponse", "UserResponse"]
+__all__ = [
+    "EventCreate",
+    "EventResponse",
+    "LoginRequest",
+    "RegisterRequest",
+    "TokenResponse",
+    "UserResponse",
+]
