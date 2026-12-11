@@ -61,6 +61,10 @@ class EventCreate(BaseModel):
         return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
+class EventUpdate(EventCreate):
+    pass
+
+
 class EventResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

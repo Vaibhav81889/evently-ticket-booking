@@ -8,7 +8,12 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import get_current_user, require_admin
 from app.models.user import User
-from app.schemas.event import EventCreate, EventResponse, EventSearchParams
+from app.schemas.event import (
+    EventCreate,
+    EventResponse,
+    EventSearchParams,
+    EventUpdate,
+)
 from app.services import event_service
 
 router = APIRouter(prefix="/api/events", tags=["events"])
@@ -64,3 +69,22 @@ def search_events(
     _: User = Depends(get_current_user),
 ) -> list[EventResponse]:
     return event_service.search_events(db, params)
+
+
+@router.put("/{event_id}", response_model=EventResponse, status_code=status.HTTP_200_OK)
+def update_event(
+    event_id: int,
+    payload: EventUpdate,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
+) -> EventResponse:
+    return event_service.update_event(db, event_id, payload)
+
+
+@router.delete("/{event_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_event(
+    event_id: int,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_admin),
+) -> None:
+    event_service.delete_event(db, event_id)

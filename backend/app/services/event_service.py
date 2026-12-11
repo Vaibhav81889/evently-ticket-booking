@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.event import Event
-from app.schemas.event import EventCreate, EventSearchParams
+from app.schemas.event import EventCreate, EventSearchParams, EventUpdate
 
 
 def create_event(db: Session, payload: EventCreate) -> Event:
@@ -68,3 +68,53 @@ def search_events(db: Session, params: EventSearchParams) -> list[Event]:
 
     stmt = stmt.order_by(Event.date_time.asc())
     return list(db.execute(stmt).scalars().all())
+
+
+def _get_event_or_404(db: Session, event_id: int) -> Event:
+    event = db.get(Event, event_id)
+    if event is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Event with id {event_id} not found.",
+        )
+    return event
+
+
+def update_event(db: Session, event_id: int, payload: EventUpdate) -> Event:
+    """Update an existing event, enforcing unique event_code across other events."""
+    event = _get_event_or_404(db, event_id)
+
+    collision = db.execute(
+        select(Event).where(
+            Event.event_code == payload.event_code,
+            Event.id != event_id,
+        )
+    ).scalar_one_or_none()
+    if collision is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"An event with event_code '{payload.event_code}' already exists.",
+        )
+
+    for field, value in payload.model_dump().items():
+        setattr(event, field, value)
+    event.updated_at = datetime.now(timezone.utc)
+
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"An event with event_code '{payload.event_code}' already exists.",
+        ) from exc
+
+    db.refresh(event)
+    return event
+
+
+def delete_event(db: Session, event_id: int) -> None:
+    """Delete an existing event by ID."""
+    event = _get_event_or_404(db, event_id)
+    db.delete(event)
+    db.commit()
