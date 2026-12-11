@@ -5,6 +5,7 @@ import AdminRoute from './components/AdminRoute';
 import Navbar from './components/Navbar';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import EventsPage from './pages/EventsPage';
 
 function PlaceholderPage({ title }) {
   return (
@@ -28,7 +29,7 @@ export default function App() {
             path="/events"
             element={
               <ProtectedRoute>
-                <PlaceholderPage title="Discover Events" />
+                <EventsPage />
               </ProtectedRoute>
             }
           />
