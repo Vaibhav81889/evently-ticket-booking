@@ -1,10 +1,12 @@
+from datetime import datetime, timezone
+
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.event import Event
-from app.schemas.event import EventCreate
+from app.schemas.event import EventCreate, EventSearchParams
 
 
 def create_event(db: Session, payload: EventCreate) -> Event:
@@ -31,3 +33,38 @@ def create_event(db: Session, payload: EventCreate) -> Event:
 
     db.refresh(event)
     return event
+
+
+def list_upcoming_events(db: Session) -> list[Event]:
+    """Return all upcoming events ordered chronologically."""
+    now = datetime.now(timezone.utc)
+    stmt = (
+        select(Event)
+        .where(Event.date_time > now)
+        .order_by(Event.date_time.asc())
+    )
+    return list(db.execute(stmt).scalars().all())
+
+
+def search_events(db: Session, params: EventSearchParams) -> list[Event]:
+    """Search upcoming events with optional text, category, date, and price filters."""
+    now = datetime.now(timezone.utc)
+    stmt = select(Event).where(Event.date_time > now)
+
+    if params.name:
+        stmt = stmt.where(Event.name.ilike(f"%{params.name}%"))
+    if params.venue:
+        stmt = stmt.where(Event.venue.ilike(f"%{params.venue}%"))
+    if params.category:
+        stmt = stmt.where(func.lower(Event.category) == params.category)
+    if params.date_from is not None:
+        stmt = stmt.where(Event.date_time >= params.date_from)
+    if params.date_to is not None:
+        stmt = stmt.where(Event.date_time <= params.date_to)
+    if params.min_price is not None:
+        stmt = stmt.where(Event.ticket_price >= params.min_price)
+    if params.max_price is not None:
+        stmt = stmt.where(Event.ticket_price <= params.max_price)
+
+    stmt = stmt.order_by(Event.date_time.asc())
+    return list(db.execute(stmt).scalars().all())

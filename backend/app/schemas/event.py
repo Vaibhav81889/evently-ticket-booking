@@ -1,7 +1,13 @@
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
+
+
+def _normalize_utc(value: datetime) -> datetime:
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
 
 
 def _clean_non_empty(value: str, field_name: str, max_length: int) -> str:
@@ -45,9 +51,7 @@ class EventCreate(BaseModel):
     @field_validator("date_time")
     @classmethod
     def normalize_date_time(cls, value: datetime) -> datetime:
-        if value.tzinfo is None:
-            return value.replace(tzinfo=timezone.utc)
-        return value.astimezone(timezone.utc)
+        return _normalize_utc(value)
 
     @field_validator("ticket_price")
     @classmethod
@@ -70,3 +74,52 @@ class EventResponse(BaseModel):
     seats_available: int
     created_at: datetime
     updated_at: datetime
+
+
+class EventSearchParams(BaseModel):
+    name: str | None = None
+    venue: str | None = None
+    category: str | None = None
+    date_from: datetime | None = None
+    date_to: datetime | None = None
+    min_price: Decimal | None = Field(default=None, ge=0)
+    max_price: Decimal | None = Field(default=None, ge=0)
+
+    @field_validator("name", "venue")
+    @classmethod
+    def strip_optional_text(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
+
+    @field_validator("category")
+    @classmethod
+    def normalize_optional_category(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip().lower()
+        return cleaned or None
+
+    @field_validator("date_from", "date_to")
+    @classmethod
+    def normalize_optional_dates(cls, value: datetime | None) -> datetime | None:
+        if value is None:
+            return None
+        return _normalize_utc(value)
+
+    @model_validator(mode="after")
+    def validate_ranges(self) -> "EventSearchParams":
+        if (
+            self.min_price is not None
+            and self.max_price is not None
+            and self.min_price > self.max_price
+        ):
+            raise ValueError("min_price cannot be greater than max_price.")
+        if (
+            self.date_from is not None
+            and self.date_to is not None
+            and self.date_from > self.date_to
+        ):
+            raise ValueError("date_from cannot be after date_to.")
+        return self
