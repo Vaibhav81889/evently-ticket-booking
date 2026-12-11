@@ -279,3 +279,182 @@ def test_search_events_invalid_params_return_422(client, user_headers, params):
     response = client.get("/api/events/search", params=params, headers=user_headers)
 
     assert response.status_code == 422
+
+
+def test_admin_updates_event_returns_200_and_persists(
+    client, admin_headers, user_headers
+):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-UPD-1"),
+        headers=admin_headers,
+    ).json()
+    new_dt = (datetime.now(timezone.utc) + timedelta(days=30)).isoformat()
+    update_payload = {
+        "event_code": "EVT-UPD-1-NEW",
+        "name": "Updated Jazz Gala",
+        "venue": "Grand Symphony Hall",
+        "category": "  Orchestra ",
+        "date_time": new_dt,
+        "ticket_price": "125.00",
+        "seats_available": 250,
+    }
+
+    response = client.put(
+        f"/api/events/{created['id']}", json=update_payload, headers=admin_headers
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["id"] == created["id"]
+    assert data["event_code"] == "EVT-UPD-1-NEW"
+    assert data["name"] == "Updated Jazz Gala"
+    assert data["venue"] == "Grand Symphony Hall"
+    assert data["category"] == "orchestra"
+    assert Decimal(str(data["ticket_price"])) == Decimal("125.00")
+    assert data["seats_available"] == 250
+
+    listed = client.get("/api/events", headers=user_headers).json()
+    assert len(listed) == 1
+    assert listed[0]["event_code"] == "EVT-UPD-1-NEW"
+
+
+def test_admin_update_event_keeping_own_event_code_succeeds(client, admin_headers):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-SAME-CODE"),
+        headers=admin_headers,
+    ).json()
+
+    response = client.put(
+        f"/api/events/{created['id']}",
+        json=_event_payload(event_code="EVT-SAME-CODE", name="Renamed Event"),
+        headers=admin_headers,
+    )
+
+    assert response.status_code == 200
+    assert response.json()["event_code"] == "EVT-SAME-CODE"
+    assert response.json()["name"] == "Renamed Event"
+
+
+def test_admin_update_event_colliding_event_code_returns_409(client, admin_headers):
+    first = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-ONE"),
+        headers=admin_headers,
+    ).json()
+    second = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-TWO"),
+        headers=admin_headers,
+    ).json()
+
+    response = client.put(
+        f"/api/events/{second['id']}",
+        json=_event_payload(event_code=first["event_code"]),
+        headers=admin_headers,
+    )
+
+    assert response.status_code == 409
+    detail = response.json()["detail"].lower()
+    assert "event_code" in detail or "already" in detail
+
+
+def test_update_event_not_found_returns_404(client, admin_headers):
+    response = client.put(
+        "/api/events/999999",
+        json=_event_payload(event_code="EVT-MISSING"),
+        headers=admin_headers,
+    )
+
+    assert response.status_code == 404
+
+
+def test_update_event_auth_and_role_guards(client, admin_headers, user_headers):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-GUARD-UPD"),
+        headers=admin_headers,
+    ).json()
+
+    unauth = client.put(
+        f"/api/events/{created['id']}", json=_event_payload(event_code="EVT-GUARD-UPD")
+    )
+    user_resp = client.put(
+        f"/api/events/{created['id']}",
+        json=_event_payload(event_code="EVT-GUARD-UPD"),
+        headers=user_headers,
+    )
+
+    assert unauth.status_code == 401
+    assert user_resp.status_code == 403
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"event_code": "   "},
+        {"name": "   "},
+        {"venue": "   "},
+        {"category": "   "},
+        {"ticket_price": -5.00},
+        {"seats_available": -1},
+        {"seats_available": True},
+        {"seats_available": 5.5},
+    ],
+)
+def test_update_event_invalid_payloads_return_422(client, admin_headers, overrides):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-VAL-UPD"),
+        headers=admin_headers,
+    ).json()
+
+    response = client.put(
+        f"/api/events/{created['id']}",
+        json=_event_payload(event_code="EVT-VAL-UPD", **overrides)
+        if "event_code" not in overrides
+        else _event_payload(**overrides),
+        headers=admin_headers,
+    )
+
+    assert response.status_code == 422
+
+
+def test_admin_deletes_event_returns_204_and_removes_event(
+    client, admin_headers, user_headers
+):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-DEL-1"),
+        headers=admin_headers,
+    ).json()
+
+    del_resp = client.delete(f"/api/events/{created['id']}", headers=admin_headers)
+    assert del_resp.status_code == 204
+    assert del_resp.content == b""
+
+    listed = client.get("/api/events", headers=user_headers).json()
+    assert listed == []
+
+
+def test_delete_event_not_found_returns_404(client, admin_headers):
+    response = client.delete("/api/events/999999", headers=admin_headers)
+
+    assert response.status_code == 404
+
+
+def test_delete_event_auth_and_role_guards(client, admin_headers, user_headers):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-GUARD-DEL"),
+        headers=admin_headers,
+    ).json()
+
+    unauth = client.delete(f"/api/events/{created['id']}")
+    user_resp = client.delete(
+        f"/api/events/{created['id']}", headers=user_headers
+    )
+
+    assert unauth.status_code == 401
+    assert user_resp.status_code == 403
