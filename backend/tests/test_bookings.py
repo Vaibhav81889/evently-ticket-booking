@@ -414,3 +414,116 @@ def test_cancel_nonexistent_booking_returns_404(client, user_headers):
     response = client.delete("/api/bookings/999999", headers=user_headers)
 
     assert response.status_code == 404
+
+
+def test_admin_list_all_bookings_auth_and_role_guards(client, user_headers):
+    unauth = client.get("/api/bookings")
+    user_resp = client.get("/api/bookings", headers=user_headers)
+
+    assert unauth.status_code == 401
+    assert user_resp.status_code == 403
+
+
+def test_admin_list_all_bookings_returns_all_users_ordered_desc_with_user_and_event(
+    client, db_session, admin_headers, user_headers
+):
+    other_headers = _second_user_headers(client)
+    event1 = _create_event(
+        client, admin_headers, event_code="EVT-ADM-1", name="Alpha Event", seats_available=20
+    )
+    event2 = _create_event(
+        client, admin_headers, event_code="EVT-ADM-2", name="Beta Event", seats_available=20
+    )
+
+    b1 = client.post(
+        f"/api/events/{event1['id']}/book", json={"tickets": 1}, headers=user_headers
+    ).json()
+    b2 = client.post(
+        f"/api/events/{event2['id']}/book", json={"tickets": 2}, headers=other_headers
+    ).json()
+
+    db_session.execute(
+        text("UPDATE bookings SET booked_at = :ts WHERE id = :id"),
+        {"ts": datetime.now(timezone.utc) - timedelta(minutes=5), "id": b1["id"]},
+    )
+    db_session.commit()
+
+    response = client.get("/api/bookings", headers=admin_headers)
+
+    assert response.status_code == 200
+    items = response.json()
+    assert [item["id"] for item in items] == [b2["id"], b1["id"]]
+
+    newest = items[0]
+    assert newest["tickets"] == 2
+    assert newest["status"] == "confirmed"
+    assert Decimal(str(newest["total_price"])) == Decimal("99.00")
+    assert newest["user"] == {
+        "id": b2["user_id"],
+        "name": "Second User",
+        "email": "second@example.com",
+    }
+    assert newest["event"] == {
+        "id": event2["id"],
+        "event_code": "EVT-ADM-2",
+        "name": "Beta Event",
+        "venue": event2["venue"],
+        "category": event2["category"],
+        "date_time": event2["date_time"],
+    }
+
+
+def test_admin_list_all_bookings_filters_by_event_id_and_status_and_rejects_invalid_status(
+    client, admin_headers, user_headers
+):
+    other_headers = _second_user_headers(client)
+    event1 = _create_event(
+        client, admin_headers, event_code="EVT-FLT-1", seats_available=20
+    )
+    event2 = _create_event(
+        client, admin_headers, event_code="EVT-FLT-2", seats_available=20
+    )
+
+    b1 = client.post(
+        f"/api/events/{event1['id']}/book", json={"tickets": 1}, headers=user_headers
+    ).json()
+    b2 = client.post(
+        f"/api/events/{event1['id']}/book", json={"tickets": 1}, headers=other_headers
+    ).json()
+    b3 = client.post(
+        f"/api/events/{event2['id']}/book", json={"tickets": 1}, headers=user_headers
+    ).json()
+
+    cancel_resp = client.delete(f"/api/bookings/{b2['id']}", headers=other_headers)
+    assert cancel_resp.status_code == 200
+
+    by_event = client.get(
+        "/api/bookings", params={"event_id": event1["id"]}, headers=admin_headers
+    )
+    assert by_event.status_code == 200
+    assert {item["id"] for item in by_event.json()} == {b1["id"], b2["id"]}
+
+    by_status = client.get(
+        "/api/bookings", params={"status": "cancelled"}, headers=admin_headers
+    )
+    assert by_status.status_code == 200
+    assert [item["id"] for item in by_status.json()] == [b2["id"]]
+
+    combined = client.get(
+        "/api/bookings",
+        params={"event_id": event1["id"], "status": "confirmed"},
+        headers=admin_headers,
+    )
+    assert combined.status_code == 200
+    assert [item["id"] for item in combined.json()] == [b1["id"]]
+
+    invalid_status = client.get(
+        "/api/bookings", params={"status": "pending"}, headers=admin_headers
+    )
+    assert invalid_status.status_code == 422
+
+    # Ensure b3 is still confirmed
+    by_event2 = client.get(
+        "/api/bookings", params={"event_id": event2["id"]}, headers=admin_headers
+    )
+    assert [item["id"] for item in by_event2.json()] == [b3["id"]]

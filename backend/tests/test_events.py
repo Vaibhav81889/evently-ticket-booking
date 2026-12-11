@@ -458,3 +458,70 @@ def test_delete_event_auth_and_role_guards(client, admin_headers, user_headers):
 
     assert unauth.status_code == 401
     assert user_resp.status_code == 403
+
+
+def test_admin_adds_seats_returns_200_and_persists(client, admin_headers, user_headers):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-SEATS-1", seats_available=10),
+        headers=admin_headers,
+    ).json()
+
+    response = client.patch(
+        f"/api/events/{created['id']}/seats",
+        json={"additional_seats": 15},
+        headers=admin_headers,
+    )
+
+    assert response.status_code == 200
+    assert response.json()["seats_available"] == 25
+
+    listed = client.get("/api/events", headers=user_headers).json()
+    assert listed[0]["seats_available"] == 25
+
+
+def test_add_seats_nonexistent_event_returns_404(client, admin_headers):
+    response = client.patch(
+        "/api/events/999999/seats",
+        json={"additional_seats": 10},
+        headers=admin_headers,
+    )
+
+    assert response.status_code == 404
+
+
+def test_add_seats_auth_and_role_guards(client, admin_headers, user_headers):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-SEATS-GUARD"),
+        headers=admin_headers,
+    ).json()
+
+    unauth = client.patch(
+        f"/api/events/{created['id']}/seats", json={"additional_seats": 5}
+    )
+    user_resp = client.patch(
+        f"/api/events/{created['id']}/seats",
+        json={"additional_seats": 5},
+        headers=user_headers,
+    )
+
+    assert unauth.status_code == 401
+    assert user_resp.status_code == 403
+
+
+@pytest.mark.parametrize("additional_seats", [0, -5, True, 2.5, "5"])
+def test_add_seats_invalid_values_return_422(client, admin_headers, additional_seats):
+    created = client.post(
+        "/api/events",
+        json=_event_payload(event_code="EVT-SEATS-VAL"),
+        headers=admin_headers,
+    ).json()
+
+    response = client.patch(
+        f"/api/events/{created['id']}/seats",
+        json={"additional_seats": additional_seats},
+        headers=admin_headers,
+    )
+
+    assert response.status_code == 422
