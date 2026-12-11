@@ -98,3 +98,184 @@ def test_create_event_invalid_payloads_return_422(client, admin_headers, overrid
     )
 
     assert response.status_code == 422
+
+
+def _seed_sample_events(client, admin_headers) -> list[dict]:
+    now = datetime.now(timezone.utc)
+    samples = [
+        {
+            "event_code": "EVT-PAST-1",
+            "name": "Past Rock Show",
+            "venue": "Old Arena",
+            "category": "concert",
+            "date_time": (now - timedelta(days=2)).isoformat(),
+            "ticket_price": "45.00",
+            "seats_available": 50,
+        },
+        {
+            "event_code": "EVT-FUT-20",
+            "name": "AI Builders Conference",
+            "venue": "Metro Convention Center",
+            "category": "conference",
+            "date_time": (now + timedelta(days=20)).isoformat(),
+            "ticket_price": "199.00",
+            "seats_available": 200,
+        },
+        {
+            "event_code": "EVT-FUT-5",
+            "name": "Midnight Jazz Concert",
+            "venue": "Blue Note Hall",
+            "category": "concert",
+            "date_time": (now + timedelta(days=5)).isoformat(),
+            "ticket_price": "60.00",
+            "seats_available": 80,
+        },
+        {
+            "event_code": "EVT-FUT-12",
+            "name": "Acoustic Jazz Trio",
+            "venue": "Blue Note Lounge",
+            "category": "concert",
+            "date_time": (now + timedelta(days=12)).isoformat(),
+            "ticket_price": "110.00",
+            "seats_available": 40,
+        },
+    ]
+    created = []
+    for sample in samples:
+        resp = client.post("/api/events", json=sample, headers=admin_headers)
+        assert resp.status_code == 201
+        created.append(resp.json())
+    return created
+
+
+def test_list_events_requires_auth_and_allows_user_and_admin(
+    client, user_headers, admin_headers
+):
+    unauth = client.get("/api/events")
+    assert unauth.status_code == 401
+
+    user_resp = client.get("/api/events", headers=user_headers)
+    admin_resp = client.get("/api/events", headers=admin_headers)
+    assert user_resp.status_code == 200
+    assert admin_resp.status_code == 200
+
+
+def test_list_events_returns_only_upcoming_ordered_by_date_time(
+    client, user_headers, admin_headers
+):
+    _seed_sample_events(client, admin_headers)
+
+    response = client.get("/api/events", headers=user_headers)
+
+    assert response.status_code == 200
+    codes = [item["event_code"] for item in response.json()]
+    assert codes == ["EVT-FUT-5", "EVT-FUT-12", "EVT-FUT-20"]
+
+
+def test_search_events_requires_auth_and_allows_regular_user(client, user_headers):
+    unauth = client.get("/api/events/search")
+    assert unauth.status_code == 401
+
+    auth_resp = client.get("/api/events/search", headers=user_headers)
+    assert auth_resp.status_code == 200
+    assert auth_resp.json() == []
+
+
+def test_search_events_filters_by_name_venue_and_category(
+    client, user_headers, admin_headers
+):
+    _seed_sample_events(client, admin_headers)
+
+    by_name = client.get(
+        "/api/events/search", params={"name": "jazz"}, headers=user_headers
+    )
+    assert by_name.status_code == 200
+    assert [e["event_code"] for e in by_name.json()] == [
+        "EVT-FUT-5",
+        "EVT-FUT-12",
+    ]
+
+    by_venue = client.get(
+        "/api/events/search", params={"venue": "convention"}, headers=user_headers
+    )
+    assert by_venue.status_code == 200
+    assert [e["event_code"] for e in by_venue.json()] == ["EVT-FUT-20"]
+
+    by_category = client.get(
+        "/api/events/search", params={"category": "  CONCERT "}, headers=user_headers
+    )
+    assert by_category.status_code == 200
+    assert [e["event_code"] for e in by_category.json()] == [
+        "EVT-FUT-5",
+        "EVT-FUT-12",
+    ]
+
+
+def test_search_events_filters_by_date_and_price_ranges(
+    client, user_headers, admin_headers
+):
+    created = _seed_sample_events(client, admin_headers)
+    fut_5_dt = created[2]["date_time"]
+    fut_12_dt = created[3]["date_time"]
+
+    by_date = client.get(
+        "/api/events/search",
+        params={"date_from": fut_5_dt, "date_to": fut_12_dt},
+        headers=user_headers,
+    )
+    assert by_date.status_code == 200
+    assert [e["event_code"] for e in by_date.json()] == [
+        "EVT-FUT-5",
+        "EVT-FUT-12",
+    ]
+
+    by_price = client.get(
+        "/api/events/search",
+        params={"min_price": "60.00", "max_price": "110.00"},
+        headers=user_headers,
+    )
+    assert by_price.status_code == 200
+    assert [e["event_code"] for e in by_price.json()] == [
+        "EVT-FUT-5",
+        "EVT-FUT-12",
+    ]
+
+
+def test_search_events_combined_filters_and_empty_results(
+    client, user_headers, admin_headers
+):
+    _seed_sample_events(client, admin_headers)
+
+    combined = client.get(
+        "/api/events/search",
+        params={"category": "concert", "max_price": "80.00", "venue": "blue note"},
+        headers=user_headers,
+    )
+    assert combined.status_code == 200
+    assert [e["event_code"] for e in combined.json()] == ["EVT-FUT-5"]
+
+    no_match = client.get(
+        "/api/events/search",
+        params={"name": "nonexistent-event-xyz"},
+        headers=user_headers,
+    )
+    assert no_match.status_code == 200
+    assert no_match.json() == []
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"min_price": "-1.00"},
+        {"max_price": "-5.00"},
+        {"min_price": "100.00", "max_price": "50.00"},
+        {
+            "date_from": (datetime.now(timezone.utc) + timedelta(days=10)).isoformat(),
+            "date_to": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat(),
+        },
+    ],
+)
+def test_search_events_invalid_params_return_422(client, user_headers, params):
+    response = client.get("/api/events/search", params=params, headers=user_headers)
+
+    assert response.status_code == 422
