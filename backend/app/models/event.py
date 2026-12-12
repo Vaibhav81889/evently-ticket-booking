@@ -28,6 +28,7 @@ class Event(Base):
         Numeric(10, 2), nullable=False, index=True
     )
     seats_available: Mapped[int] = mapped_column(Integer, nullable=False)
+    image_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )

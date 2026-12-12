@@ -62,7 +62,15 @@ function buildCategoryBreakdown(events) {
     others: 0,
   };
   events.forEach((ev) => {
-    const key = ev.category?.toLowerCase();
+    const raw = ev.category ? String(ev.category).trim().toLowerCase() : '';
+    const key =
+      raw === 'concerts'
+        ? 'concert'
+        : raw === 'conferences'
+        ? 'conference'
+        : raw === 'theater'
+        ? 'theatre'
+        : raw;
     if (key in counts) {
       counts[key] += 1;
     } else {

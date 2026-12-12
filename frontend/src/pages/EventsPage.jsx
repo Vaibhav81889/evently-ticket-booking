@@ -15,7 +15,13 @@ const EMPTY_FILTERS = {
   max_price: '',
 };
 
-const CATEGORY_PRESETS = ['concert', 'conference', 'sports', 'theatre'];
+const CATEGORY_PILLS = [
+  { key: '', label: 'All Events' },
+  { key: 'concert', label: 'Concerts' },
+  { key: 'conference', label: 'Conference' },
+  { key: 'sports', label: 'Sports' },
+  { key: 'theatre', label: 'Theatre' },
+];
 
 export default function EventsPage() {
   const [events, setEvents] = useState([]);
@@ -46,18 +52,40 @@ export default function EventsPage() {
     setFilters((prev) => ({ ...prev, [field]: e.target.value }));
   };
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
+  const runSearch = async (nextFilters) => {
     setLoading(true);
     setError('');
     setConfirmationMessage('');
     try {
-      const data = await searchEvents(filters);
+      const data = await searchEvents(nextFilters);
       setEvents(data);
     } catch (err) {
       setError(err.message || 'Search failed.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    await runSearch(filters);
+  };
+
+  const handleCategoryPill = async (categoryKey) => {
+    const nextFilters = { ...filters, category: categoryKey };
+    setFilters(nextFilters);
+    if (
+      !categoryKey &&
+      !nextFilters.name &&
+      !nextFilters.venue &&
+      !nextFilters.date_from &&
+      !nextFilters.date_to &&
+      !nextFilters.min_price &&
+      !nextFilters.max_price
+    ) {
+      await loadUpcomingEvents();
+    } else {
+      await runSearch(nextFilters);
     }
   };
 
@@ -71,7 +99,10 @@ export default function EventsPage() {
     setEvents((prev) =>
       prev.map((ev) =>
         ev.id === booking.event_id
-          ? { ...ev, seats_available: Math.max(0, ev.seats_available - booking.tickets) }
+          ? {
+              ...ev,
+              seats_available: Math.max(0, ev.seats_available - booking.tickets),
+            }
           : ev
       )
     );
@@ -84,34 +115,69 @@ export default function EventsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F8F9FC]">
       <Navbar />
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <section className="mb-8 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white shadow-sm sm:p-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide">
-                <Sparkles className="h-3.5 w-3.5" />
-                Live Catalog
-              </span>
-              <h1 className="mt-3 text-2xl font-bold sm:text-3xl">
-                Discover Upcoming Events
-              </h1>
-              <p className="mt-1 text-sm text-indigo-100">
-                Browse concerts, conferences, sports, and theatre with instant seat reservation.
-              </p>
-            </div>
-            <div className="text-left sm:text-right">
-              <p className="text-xs uppercase tracking-wide text-indigo-200">
-                Available Now
-              </p>
-              <p className="text-2xl font-bold">{events.length}</p>
-            </div>
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-[#EEF0FF] via-[#F5F6FF] to-[#1E1B4B] p-6 shadow-sm sm:p-10">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-indigo-500/20 blur-2xl" />
+          <div className="relative z-10 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#4F46E5] uppercase">
+              <Sparkles className="h-3.5 w-3.5" />
+              DISCOVER • BOOK • EXPERIENCE
+            </span>
+            <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              Discover Events Near You
+            </h1>
+            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+              Concerts, conferences, sports, theatre and more — all in one place.
+            </p>
+
+            <form
+              onSubmit={handleSearch}
+              className="mt-6 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-sm sm:flex-row sm:items-center"
+            >
+              <input
+                type="text"
+                aria-label="Quick search"
+                value={filters.name}
+                onChange={handleFilterChange('name')}
+                placeholder="Search events, venues or artists..."
+                className="flex-1 rounded-xl px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Explore Events"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA]"
+              >
+                <Search className="h-4 w-4" />
+                Explore
+              </button>
+            </form>
           </div>
         </section>
 
-        <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="mb-5 flex flex-wrap items-center gap-2">
+          {CATEGORY_PILLS.map((pill) => {
+            const isActive = filters.category === pill.key;
+            return (
+              <button
+                key={pill.label}
+                type="button"
+                onClick={() => handleCategoryPill(pill.key)}
+                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                  isActive
+                    ? 'bg-[#4F46E5] text-white shadow-sm'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                {pill.label}
+              </button>
+            );
+          })}
+        </section>
+
+        <section className="mb-6 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
           <form onSubmit={handleSearch} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
@@ -127,7 +193,7 @@ export default function EventsPage() {
                   value={filters.name}
                   onChange={handleFilterChange('name')}
                   placeholder="Search by name..."
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
                 />
               </div>
 
@@ -144,7 +210,7 @@ export default function EventsPage() {
                   value={filters.venue}
                   onChange={handleFilterChange('venue')}
                   placeholder="Search by venue..."
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
                 />
               </div>
 
@@ -159,14 +225,13 @@ export default function EventsPage() {
                   id="filter-category"
                   value={filters.category}
                   onChange={handleFilterChange('category')}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
                 >
                   <option value="">All Categories</option>
-                  {CATEGORY_PRESETS.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat.charAt(0).toUpperCase() + cat.slice(1)}
-                    </option>
-                  ))}
+                  <option value="concert">Concert</option>
+                  <option value="conference">Conference</option>
+                  <option value="sports">Sports</option>
+                  <option value="theatre">Theatre</option>
                 </select>
               </div>
 
@@ -186,7 +251,7 @@ export default function EventsPage() {
                     value={filters.min_price}
                     onChange={handleFilterChange('min_price')}
                     placeholder="0"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -204,7 +269,7 @@ export default function EventsPage() {
                     value={filters.max_price}
                     onChange={handleFilterChange('max_price')}
                     placeholder="500"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
                   />
                 </div>
               </div>
@@ -224,7 +289,7 @@ export default function EventsPage() {
                     type="datetime-local"
                     value={filters.date_from}
                     onChange={handleFilterChange('date_from')}
-                    className="mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -239,7 +304,7 @@ export default function EventsPage() {
                     type="datetime-local"
                     value={filters.date_to}
                     onChange={handleFilterChange('date_to')}
-                    className="mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
                   />
                 </div>
               </div>
@@ -254,7 +319,7 @@ export default function EventsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#4338CA]"
                 >
                   <Search className="h-4 w-4" />
                   Search
@@ -289,7 +354,7 @@ export default function EventsPage() {
             No upcoming events match your search.
           </div>
         ) : (
-          <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {events.map((event) => (
               <EventCard
                 key={event.id}

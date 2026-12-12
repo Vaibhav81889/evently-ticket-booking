@@ -21,6 +21,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
     date_time: initialEvent ? toDateTimeLocal(initialEvent.date_time) : '',
     ticket_price: initialEvent?.ticket_price ?? '',
     seats_available: initialEvent?.seats_available ?? '',
+    image_url: initialEvent?.image_url || '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -42,6 +43,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
         date_time: new Date(form.date_time).toISOString(),
         ticket_price: String(form.ticket_price),
         seats_available: Number.parseInt(form.seats_available, 10),
+        image_url: form.image_url.trim() || null,
       };
       await onSave(payload);
     } catch (err) {
@@ -209,6 +211,23 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="event-image-url"
+              className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+            >
+              Image URL
+            </label>
+            <input
+              id="event-image-url"
+              type="url"
+              value={form.image_url}
+              onChange={handleChange('image_url')}
+              placeholder="https://..."
+              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            />
           </div>
 
           <div className="flex justify-end gap-3 pt-2">

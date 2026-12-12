@@ -29,6 +29,7 @@ class BookingEventSummary(BaseModel):
     venue: str
     category: str
     date_time: datetime
+    image_url: str | None = None
 
 
 class BookingWithEventResponse(BookingResponse):

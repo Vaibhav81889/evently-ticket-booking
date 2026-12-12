@@ -1,23 +1,6 @@
-import { CalendarDays, MapPin, Mic2, Music, Theater, Trophy } from 'lucide-react';
-
-const CATEGORY_STYLES = {
-  concert: {
-    gradient: 'from-indigo-500 via-purple-500 to-fuchsia-500',
-    Icon: Music,
-  },
-  conference: {
-    gradient: 'from-sky-500 via-blue-600 to-indigo-600',
-    Icon: Mic2,
-  },
-  sports: {
-    gradient: 'from-emerald-500 via-teal-500 to-cyan-600',
-    Icon: Trophy,
-  },
-  theatre: {
-    gradient: 'from-rose-500 via-pink-500 to-amber-500',
-    Icon: Theater,
-  },
-};
+import { useState } from 'react';
+import { CalendarDays, Heart, MapPin } from 'lucide-react';
+import { getEventImage } from '../utils/eventImages';
 
 export function formatEventDate(isoString) {
   return new Date(isoString).toLocaleString('en-US', {
@@ -29,25 +12,57 @@ export function formatEventDate(isoString) {
   });
 }
 
+function formatShortBadgeDate(isoString) {
+  const date = new Date(isoString);
+  const month = date.toLocaleString('en-US', { month: 'short' });
+  const day = date.getDate();
+  return `${month} ${day}`;
+}
+
+export function formatInr(amount) {
+  return new Intl.NumberFormat('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Number(amount));
+}
+
 export default function EventCard({ event, onBook }) {
-  const style = CATEGORY_STYLES[event.category] || {
-    gradient: 'from-slate-600 to-slate-800',
-    Icon: CalendarDays,
-  };
-  const { Icon } = style;
+  const [wishlisted, setWishlisted] = useState(false);
   const isSoldOut = event.seats_available === 0;
   const isPast = new Date(event.date_time) <= new Date();
   const isUnavailable = isSoldOut || isPast;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
-      <div
-        className={`flex h-28 items-end justify-between bg-gradient-to-r ${style.gradient} p-4 text-white`}
-      >
-        <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide backdrop-blur-sm">
-          {event.category}
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <div className="relative flex h-36 items-end justify-between overflow-hidden bg-slate-900 p-4 text-white">
+        <img
+          src={getEventImage(event)}
+          alt={event.name}
+          onError={(e) => {
+            e.currentTarget.src = getEventImage({ category: event.category });
+          }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent" />
+
+        <span className="relative z-10 rounded-xl bg-white px-2.5 py-1 text-xs font-bold text-slate-900 shadow-sm">
+          {formatShortBadgeDate(event.date_time)}
         </span>
-        <Icon className="h-7 w-7 opacity-90" />
+
+        <div className="relative z-10 flex items-center gap-2">
+          <span className="rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide backdrop-blur-sm">
+            {event.category}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
+          onClick={() => setWishlisted((prev) => !prev)}
+          className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition hover:bg-white/30"
+        >
+          <Heart className={`h-4 w-4 ${wishlisted ? 'fill-rose-400 text-rose-400' : ''}`} />
+        </button>
       </div>
 
       <div className="flex flex-1 flex-col justify-between p-5">
@@ -57,23 +72,27 @@ export default function EventCard({ event, onBook }) {
               {event.event_code}
             </span>
             <span
-              className={`text-xs font-semibold ${
-                isSoldOut ? 'text-rose-600' : 'text-emerald-600'
+              className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                isSoldOut
+                  ? 'bg-rose-50 text-rose-600'
+                  : 'bg-emerald-50 text-emerald-700'
               }`}
             >
               {isSoldOut ? 'Sold Out' : `${event.seats_available} seats left`}
             </span>
           </div>
 
-          <h3 className="mt-3 text-lg font-bold text-slate-900">{event.name}</h3>
+          <h3 className="mt-3 line-clamp-1 text-base font-bold text-slate-900">
+            {event.name}
+          </h3>
 
-          <div className="mt-2 space-y-1 text-sm text-slate-600">
+          <div className="mt-2 space-y-1 text-xs text-slate-600">
             <p className="flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-slate-400" />
-              <span>{event.venue}</span>
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+              <span className="truncate">{event.venue}</span>
             </p>
             <p className="flex items-center gap-1.5">
-              <CalendarDays className="h-4 w-4 text-slate-400" />
+              <CalendarDays className="h-3.5 w-3.5 shrink-0 text-slate-400" />
               <span>{formatEventDate(event.date_time)}</span>
             </p>
           </div>
@@ -81,9 +100,9 @@ export default function EventCard({ event, onBook }) {
 
         <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
           <div>
-            <span className="text-xs text-slate-500">Price</span>
-            <p className="text-lg font-bold text-slate-900">
-              ${Number(event.ticket_price).toFixed(2)}
+            <span className="text-[11px] font-medium text-slate-400">onwards</span>
+            <p className="text-base font-bold text-slate-900">
+              ₹{formatInr(event.ticket_price)}
             </p>
           </div>
 
@@ -91,7 +110,7 @@ export default function EventCard({ event, onBook }) {
             type="button"
             disabled={isUnavailable}
             onClick={() => onBook(event)}
-            className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+            className="rounded-xl bg-[#4F46E5] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
           >
             {isSoldOut ? 'Sold Out' : isPast ? 'Event Started' : 'Book Tickets'}
           </button>

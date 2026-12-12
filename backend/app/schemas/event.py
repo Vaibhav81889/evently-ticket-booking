@@ -27,6 +27,7 @@ class EventCreate(BaseModel):
     date_time: datetime
     ticket_price: Decimal = Field(ge=0)
     seats_available: StrictInt = Field(ge=0)
+    image_url: str | None = Field(default=None, max_length=500)
 
     @field_validator("event_code")
     @classmethod
@@ -61,6 +62,15 @@ class EventCreate(BaseModel):
         return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
+    @field_validator("image_url")
+    @classmethod
+    def normalize_image_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
+
+
 class EventUpdate(EventCreate):
     pass
 
@@ -80,6 +90,7 @@ class EventResponse(BaseModel):
     date_time: datetime
     ticket_price: Decimal
     seats_available: int
+    image_url: str | None = None
     created_at: datetime
     updated_at: datetime
 

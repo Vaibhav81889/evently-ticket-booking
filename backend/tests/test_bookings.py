@@ -276,6 +276,7 @@ def test_get_my_bookings_returns_only_own_bookings_ordered_desc_with_event_summa
         "venue": event2["venue"],
         "category": event2["category"],
         "date_time": event2["date_time"],
+        "image_url": event2["image_url"],
     }
 
 
@@ -470,6 +471,7 @@ def test_admin_list_all_bookings_returns_all_users_ordered_desc_with_user_and_ev
         "venue": event2["venue"],
         "category": event2["category"],
         "date_time": event2["date_time"],
+        "image_url": event2["image_url"],
     }
 
 

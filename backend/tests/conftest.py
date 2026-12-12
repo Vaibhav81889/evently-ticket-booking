@@ -27,6 +27,10 @@ def test_engine():
 
     engine = create_engine(_get_test_database_url(), pool_pre_ping=True)
     Base.metadata.create_all(bind=engine)
+    with engine.begin() as conn:
+        conn.execute(
+            text("ALTER TABLE events ADD COLUMN IF NOT EXISTS image_url VARCHAR(500)")
+        )
     yield engine
     engine.dispose()
 
