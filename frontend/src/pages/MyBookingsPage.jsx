@@ -6,42 +6,76 @@ import TicketCard from '../components/TicketCard';
 import { formatEventDate } from '../components/EventCard';
 import { getEventImage } from '../utils/eventImages';
 
+function isFinderCell(row, col, topRow, leftCol) {
+  const r = row - topRow;
+  const c = col - leftCol;
+  if (r < 0 || r >= 7 || c < 0 || c >= 7) return null;
+  if (r === 0 || r === 6 || c === 0 || c === 6) return true;
+  if (r >= 2 && r <= 4 && c >= 2 && c <= 4) return true;
+  return false;
+}
+
+function isSeparatorZone(row, col) {
+  return (
+    (row < 8 && col < 8) ||
+    (row < 8 && col >= 17) ||
+    (row >= 17 && col < 8)
+  );
+}
+
 function DeterministicQrSvg({ bookingId }) {
-  const size = 7;
-  const cells = [];
+  const size = 25;
+  const modules = [];
   let seed = bookingId * 7919 + 104729;
+
   for (let row = 0; row < size; row += 1) {
     for (let col = 0; col < size; col += 1) {
       seed = (seed * 16807) % 2147483647;
-      const isCorner =
-        (row < 2 && col < 2) ||
-        (row < 2 && col >= size - 2) ||
-        (row >= size - 2 && col < 2);
-      if (isCorner || seed % 2 === 0) {
-        cells.push({ row, col });
+
+      const finder =
+        isFinderCell(row, col, 0, 0) ??
+        isFinderCell(row, col, 0, size - 7) ??
+        isFinderCell(row, col, size - 7, 0);
+
+      let filled = false;
+      if (finder !== null) {
+        filled = finder;
+      } else if (isSeparatorZone(row, col)) {
+        filled = false;
+      } else if (row === 6 || col === 6) {
+        filled = (row + col) % 2 === 0;
+      } else {
+        filled = seed % 2 === 0;
+      }
+
+      if (filled) {
+        modules.push({ row, col });
       }
     }
   }
 
   return (
-    <svg
-      viewBox="0 0 70 70"
-      className="mx-auto h-36 w-36 rounded-xl border border-slate-200 bg-white p-2"
-      role="img"
-      aria-label={`QR pass for booking ${bookingId}`}
-    >
-      {cells.map(({ row, col }) => (
-        <rect
-          key={`${row}-${col}`}
-          x={col * 10 + 1}
-          y={row * 10 + 1}
-          width="8"
-          height="8"
-          rx="1.5"
-          fill="#0F172A"
-        />
-      ))}
-    </svg>
+    <div className="mx-auto inline-block rounded-2xl bg-white p-3.5 shadow-sm">
+      <svg
+        viewBox="0 0 25 25"
+        shapeRendering="crispEdges"
+        className="h-40 w-40"
+        role="img"
+        aria-label={`QR pass for booking ${bookingId}`}
+      >
+        <rect width="25" height="25" fill="#FFFFFF" />
+        {modules.map(({ row, col }) => (
+          <rect
+            key={`${row}-${col}`}
+            x={col}
+            y={row}
+            width="1"
+            height="1"
+            fill="#0F172A"
+          />
+        ))}
+      </svg>
+    </div>
   );
 }
 
@@ -194,18 +228,17 @@ export default function MyBookingsPage() {
 
             {selectedBooking && (
               <aside className="lg:col-span-1">
-                <div className="sticky top-24 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
-                  <div className="flex items-center justify-between bg-[#EEF0FF] px-6 py-4">
-                    <div className="flex items-center gap-2 text-sm font-bold text-[#4F46E5]">
-                      <Ticket className="h-4 w-4" />
-                      <span>Evently Pass</span>
+                <div className="sticky top-24 overflow-hidden rounded-3xl border border-indigo-100 bg-[#EEF0FF] shadow-sm">
+                  <div className="flex flex-col items-center justify-center px-6 pt-6 pb-4">
+                    <div className="flex items-center gap-2 text-base font-bold text-[#4F46E5]">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#4F46E5] text-white">
+                        <Ticket className="h-4 w-4" />
+                      </span>
+                      <span>Evently</span>
                     </div>
-                    <span className="font-mono text-xs font-semibold text-[#4F46E5]">
-                      EVT-{selectedBooking.id}
-                    </span>
                   </div>
 
-                  <div className="relative h-28 overflow-hidden bg-slate-900">
+                  <div className="relative mx-6 overflow-hidden rounded-2xl bg-slate-900">
                     <img
                       src={getEventImage(selectedBooking.event)}
                       alt={`${selectedBooking.event.name} pass cover`}
@@ -214,17 +247,16 @@ export default function MyBookingsPage() {
                           category: selectedBooking.event.category,
                         });
                       }}
-                      className="h-full w-full object-cover"
+                      className="h-24 w-full object-cover"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
                   </div>
 
-                  <div className="relative border-b border-dashed border-slate-200 px-6 py-5">
-                    <span className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full border border-slate-200/80 bg-[#F8F9FC]" />
-                    <span className="absolute -bottom-3 -right-3 h-6 w-6 rounded-full border border-slate-200/80 bg-[#F8F9FC]" />
+                  <div className="relative border-b border-dashed border-indigo-200 px-6 py-4 text-center">
+                    <span className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full border border-indigo-100 bg-[#F8F9FC]" />
+                    <span className="absolute -bottom-3 -right-3 h-6 w-6 rounded-full border border-indigo-100 bg-[#F8F9FC]" />
 
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                      Digital Entry
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#4F46E5]">
+                      Evently Pass
                     </p>
                     <p className="mt-1 text-sm font-semibold text-slate-900">
                       {`${selectedBooking.event.name} • ${formatEventDate(
@@ -235,7 +267,7 @@ export default function MyBookingsPage() {
 
                   <div className="px-6 py-6 text-center">
                     <DeterministicQrSvg bookingId={selectedBooking.id} />
-                    <p className="mt-4 text-xs font-medium text-slate-400">
+                    <p className="mt-4 text-xs font-medium text-slate-500">
                       Booking ID
                     </p>
                     <p className="font-mono text-sm font-bold text-slate-900">
