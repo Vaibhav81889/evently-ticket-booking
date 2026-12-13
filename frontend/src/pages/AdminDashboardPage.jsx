@@ -244,12 +244,12 @@ export default function AdminDashboardPage() {
   let cumulativeOffset = 0;
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC]">
+    <div className="min-h-screen bg-[#F5F6FC]">
       <Navbar />
 
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
         <aside className="w-full shrink-0 lg:w-60">
-          <nav className="flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-200/80 bg-white p-2.5 shadow-sm lg:flex-col">
+          <nav className="flex gap-1.5 overflow-x-auto rounded-2xl bg-[#17152B] p-2.5 text-white shadow-sm lg:flex-col">
             {SIDEBAR_ITEMS.map(({ id, label, Icon }) => {
               const isActive = activeNav === id;
               return (
@@ -259,8 +259,8 @@ export default function AdminDashboardPage() {
                   onClick={() => handleSidebarClick(id)}
                   className={`flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition ${
                     isActive
-                      ? 'bg-[#EEF0FF] font-semibold text-[#4F46E5]'
-                      : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'bg-[#5145F5] font-semibold text-white shadow-sm'
+                      : 'font-medium text-slate-300 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -288,7 +288,7 @@ export default function AdminDashboardPage() {
                 setEditingEvent(null);
                 setFormModalOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#4338CA]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#5145F5] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#5145F5]/25 transition hover:bg-[#4338CA]"
             >
               <Plus className="h-4 w-4" />
               + Add Event
@@ -323,7 +323,7 @@ export default function AdminDashboardPage() {
                   <p className="mt-3 text-2xl font-bold text-slate-900">
                     {`${events.length} active`}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-emerald-600">
+                  <p className="mt-1 text-xs font-semibold text-[#12B981]">
                     +12% from last month
                   </p>
                 </div>
@@ -340,7 +340,7 @@ export default function AdminDashboardPage() {
                   <p className="mt-3 text-2xl font-bold text-slate-900">
                     {`${totalBookingsCount} orders`}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-emerald-600">
+                  <p className="mt-1 text-xs font-semibold text-[#12B981]">
                     +18% from last month
                   </p>
                 </div>
@@ -357,7 +357,7 @@ export default function AdminDashboardPage() {
                   <p className="mt-3 text-2xl font-bold text-slate-900">
                     {`₹${formattedRevenue}`}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-emerald-600">
+                  <p className="mt-1 text-xs font-semibold text-[#12B981]">
                     +21% from last month
                   </p>
                 </div>
@@ -374,7 +374,7 @@ export default function AdminDashboardPage() {
                   <p className="mt-3 text-2xl font-bold text-slate-900">
                     {`${activeUsersCount} users`}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-emerald-600">
+                  <p className="mt-1 text-xs font-semibold text-[#12B981]">
                     +9% from last month
                   </p>
                 </div>
@@ -393,7 +393,7 @@ export default function AdminDashboardPage() {
                     </div>
                     <div className="rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs shadow-sm">
                       <span className="text-slate-500">Dec: </span>
-                      <span className="font-bold text-[#4F46E5]">
+                      <span className="font-bold text-[#5145F5]">
                         {latestCount} bookings
                       </span>
                     </div>
@@ -429,7 +429,7 @@ export default function AdminDashboardPage() {
                     <path
                       d={linePath}
                       fill="none"
-                      stroke="#4F46E5"
+                      stroke="#5145F5"
                       strokeWidth="3"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -438,7 +438,7 @@ export default function AdminDashboardPage() {
                       cx={lastPoint.x}
                       cy={lastPoint.y}
                       r="5"
-                      fill="#4F46E5"
+                      fill="#5145F5"
                       stroke="#FFFFFF"
                       strokeWidth="2.5"
                     />
@@ -591,7 +591,7 @@ export default function AdminDashboardPage() {
                             {formatEventDate(event.date_time)}
                           </td>
                           <td className="px-5 py-3.5 font-medium text-slate-900">
-                            ${Number(event.ticket_price).toFixed(2)}
+                            ₹{Number(event.ticket_price).toFixed(2)}
                           </td>
                           <td className="px-5 py-3.5 font-semibold text-slate-900">
                             {event.seats_available}
@@ -754,14 +754,14 @@ export default function AdminDashboardPage() {
                             {booking.tickets}
                           </td>
                           <td className="px-5 py-3.5 font-semibold text-slate-900">
-                            ${Number(booking.total_price).toFixed(2)}
+                            ₹{Number(booking.total_price).toFixed(2)}
                           </td>
                           <td className="px-5 py-3.5">
                             <span
                               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
                                 booking.status === 'confirmed'
-                                  ? 'bg-emerald-50 text-emerald-700'
-                                  : 'bg-slate-100 text-slate-600'
+                                  ? 'bg-[#12B981]/10 text-[#12B981]'
+                                  : 'bg-rose-50 text-rose-700'
                               }`}
                             >
                               {booking.status}

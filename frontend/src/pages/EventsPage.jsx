@@ -16,11 +16,11 @@ const EMPTY_FILTERS = {
 };
 
 const CATEGORY_PILLS = [
-  { key: '', label: 'All Events' },
-  { key: 'concert', label: 'Concerts' },
-  { key: 'conference', label: 'Conference' },
-  { key: 'sports', label: 'Sports' },
-  { key: 'theatre', label: 'Theatre' },
+  { key: '', label: 'All Events', activeClass: 'bg-[#5145F5] text-white' },
+  { key: 'concert', label: 'Concerts', activeClass: 'bg-[#5145F5] text-white' },
+  { key: 'conference', label: 'Conference', activeClass: 'bg-[#0D9488] text-white' },
+  { key: 'sports', label: 'Sports', activeClass: 'bg-[#2563EB] text-white' },
+  { key: 'theatre', label: 'Theatre', activeClass: 'bg-[#DB2777] text-white' },
 ];
 
 export default function EventsPage() {
@@ -108,28 +108,28 @@ export default function EventsPage() {
     );
     setSelectedEvent(null);
     setConfirmationMessage(
-      `Booking confirmed! ${booking.tickets} ticket(s) reserved for $${Number(
+      `Booking confirmed! ${booking.tickets} ticket(s) reserved for ₹${Number(
         booking.total_price
       ).toFixed(2)}.`
     );
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC]">
+    <div className="min-h-screen bg-[#F5F6FC]">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <section className="relative mb-8 overflow-hidden rounded-3xl bg-gradient-to-r from-[#EEF0FF] via-[#F5F6FF] to-[#1E1B4B] p-6 shadow-sm sm:p-10">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-indigo-500/20 blur-2xl" />
+        <section className="relative mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-[#17152B] via-[#241B56] to-[#17152B] p-6 text-white shadow-lg sm:p-10">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#5145F5]/25 blur-2xl" />
           <div className="relative z-10 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#4F46E5] uppercase">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
               <Sparkles className="h-3.5 w-3.5" />
               DISCOVER • BOOK • EXPERIENCE
             </span>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Discover Events Near You
             </h1>
-            <p className="mt-2 text-sm text-slate-600 sm:text-base">
+            <p className="mt-2 text-sm text-slate-300 sm:text-base">
               Concerts, conferences, sports, theatre and more — all in one place.
             </p>
 
@@ -148,7 +148,7 @@ export default function EventsPage() {
               <button
                 type="submit"
                 aria-label="Explore Events"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#5145F5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA]"
               >
                 <Search className="h-4 w-4" />
                 Explore
@@ -167,7 +167,7 @@ export default function EventsPage() {
                 onClick={() => handleCategoryPill(pill.key)}
                 className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                   isActive
-                    ? 'bg-[#4F46E5] text-white shadow-sm'
+                    ? `${pill.activeClass} shadow-sm`
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -319,7 +319,7 @@ export default function EventsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#4338CA]"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#5145F5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#4338CA]"
                 >
                   <Search className="h-4 w-4" />
                   Search

@@ -36,8 +36,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-indigo-600 p-12 text-white lg:flex">
+    <div className="grid min-h-screen bg-[#F5F6FC] lg:grid-cols-2">
+      <div className="hidden flex-col justify-between bg-gradient-to-br from-[#17152B] via-[#241B56] to-[#5145F5] p-12 text-white lg:flex">
         <div className="flex items-center gap-2.5 text-xl font-bold">
           <Ticket className="h-6 w-6" />
           <span>Evently</span>
@@ -106,7 +106,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+              className="w-full rounded-xl bg-[#5145F5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-60"
             >
               {submitting ? 'Signing in...' : 'Sign in'}
             </button>

@@ -107,7 +107,7 @@ describe('Admin Dashboard', () => {
     expect(await screen.findByText('EVT-JAZZ-01')).toBeInTheDocument();
     expect(screen.getByText('Alice Smith')).toBeInTheDocument();
     expect(screen.getByText('alice@example.com')).toBeInTheDocument();
-    expect(screen.getByText(/\$150\.00/)).toBeInTheDocument();
+    expect(screen.getByText(/₹150\.00/)).toBeInTheDocument();
     expect(screen.getByText('Bob Jones')).toBeInTheDocument();
     expect(screen.getByText('bob@example.com')).toBeInTheDocument();
 

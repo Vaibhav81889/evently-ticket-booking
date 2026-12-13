@@ -137,7 +137,7 @@ export default function SignInModal({
         </button>
 
         <div className="flex items-center gap-2.5 text-lg font-bold text-slate-900">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4F46E5] text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5145F5] text-white">
             <Ticket className="h-4 w-4" />
           </span>
           <span>Evently</span>
@@ -226,7 +226,7 @@ export default function SignInModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-60"
+                className="w-full rounded-xl bg-[#5145F5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-60"
               >
                 {submitting ? 'Creating account...' : 'Create account'}
               </button>
@@ -237,7 +237,7 @@ export default function SignInModal({
               <button
                 type="button"
                 onClick={() => switchMode('signin')}
-                className="font-semibold text-[#4F46E5] hover:text-[#4338CA]"
+                className="font-semibold text-[#5145F5] hover:text-[#4338CA]"
               >
                 Sign in
               </button>
@@ -286,7 +286,7 @@ export default function SignInModal({
               <button
                 type="submit"
                 disabled={submitting || demoLoading}
-                className="w-full rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-60"
+                className="w-full rounded-xl bg-[#5145F5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-60"
               >
                 {submitting ? 'Signing in...' : 'Sign In'}
               </button>
@@ -296,7 +296,7 @@ export default function SignInModal({
               type="button"
               disabled={submitting || demoLoading}
               onClick={handleDemoLogin}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-[#EEF0FF] px-4 py-2.5 text-sm font-semibold text-[#4F46E5] transition hover:bg-indigo-100 disabled:opacity-60"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-[#5145F5]/10 px-4 py-2.5 text-sm font-semibold text-[#5145F5] transition hover:bg-[#5145F5]/15 disabled:opacity-60"
             >
               <Sparkles className="h-4 w-4" />
               <span>{demoLoading ? 'Signing in...' : 'Instant Demo Login'}</span>
@@ -307,7 +307,7 @@ export default function SignInModal({
               <button
                 type="button"
                 onClick={() => switchMode('register')}
-                className="font-semibold text-[#4F46E5] hover:text-[#4338CA]"
+                className="font-semibold text-[#5145F5] hover:text-[#4338CA]"
               >
                 Create an account
               </button>

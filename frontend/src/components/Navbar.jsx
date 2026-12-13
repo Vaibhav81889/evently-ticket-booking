@@ -26,25 +26,34 @@ export default function Navbar() {
     }
   };
 
+  const handleCategoriesClick = () => {
+    if (location.pathname !== '/') {
+      navigate('/#categories');
+      return;
+    }
+    const target = document.getElementById('categories');
+    target?.scrollIntoView?.({ behavior: 'smooth' });
+  };
+
   const navLinkClass = (path) => {
     const isActive = location.pathname === path;
     return isActive
-      ? 'rounded-xl bg-[#EEF0FF] px-4 py-2 text-sm font-semibold text-[#4F46E5] transition'
+      ? 'rounded-xl bg-[#5145F5]/10 px-4 py-2 text-sm font-semibold text-[#5145F5] transition'
       : 'rounded-xl px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900';
   };
 
   const userInitial = user?.name?.trim()?.charAt(0)?.toUpperCase() || 'U';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-6">
+    <header className="sticky top-0 z-40 h-[68px] border-b border-slate-200/70 bg-white/95 shadow-sm backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="flex items-center gap-7">
           <Link
             to="/"
-            className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900"
+            className="flex items-center gap-3 text-xl font-bold tracking-tight text-slate-900"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4F46E5] text-white shadow-sm">
-              <Ticket className="h-4 w-4" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#5145F5] text-white shadow-sm shadow-[#5145F5]/30">
+              <Ticket className="h-5 w-5" />
             </span>
             <span>Evently</span>
           </Link>
@@ -53,6 +62,15 @@ export default function Navbar() {
             <Link to="/" className={navLinkClass('/')}>
               Explore
             </Link>
+            {!user && (
+              <button
+                type="button"
+                onClick={handleCategoriesClick}
+                className="hidden rounded-xl px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 sm:inline-block"
+              >
+                Categories
+              </button>
+            )}
             {user && (
               <>
                 <Link to="/events" className={navLinkClass('/events')}>
@@ -82,13 +100,13 @@ export default function Navbar() {
             </button>
 
             <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-2.5 py-1.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#4F46E5] text-xs font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#5145F5] text-xs font-bold text-white">
                 {userInitial}
               </span>
               <span className="hidden text-sm font-semibold text-slate-800 sm:inline">
                 {user.name}
               </span>
-              <span className="rounded-full bg-[#EEF0FF] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#4F46E5]">
+              <span className="rounded-full bg-[#5145F5]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#5145F5]">
                 {user.role}
               </span>
               <ChevronDown className="hidden h-3.5 w-3.5 text-slate-400 sm:inline" />
@@ -107,19 +125,19 @@ export default function Navbar() {
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
-              onClick={() => setSignInOpen(true)}
-              className="rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              disabled={demoLoading}
+              onClick={handleDemoLogin}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
             >
-              Sign In
+              <Sparkles className="h-4 w-4 text-[#5145F5]" />
+              <span>{demoLoading ? 'Signing in...' : 'Demo Login'}</span>
             </button>
             <button
               type="button"
-              disabled={demoLoading}
-              onClick={handleDemoLogin}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4338CA] disabled:opacity-60"
+              onClick={() => setSignInOpen(true)}
+              className="rounded-xl bg-[#5145F5] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#5145F5]/25 transition hover:bg-[#4338CA]"
             >
-              <Sparkles className="h-4 w-4" />
-              {demoLoading ? 'Signing in...' : 'Demo Login'}
+              Sign In
             </button>
           </div>
         )}

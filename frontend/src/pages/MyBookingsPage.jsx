@@ -152,7 +152,7 @@ export default function MyBookingsPage() {
     null;
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC]">
+    <div className="min-h-screen bg-[#F5F6FC]">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -174,7 +174,7 @@ export default function MyBookingsPage() {
                 onClick={() => setActiveTab(tab.key)}
                 className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
                   activeTab === tab.key
-                    ? 'bg-[#4F46E5] text-white'
+                    ? 'bg-[#5145F5] text-white'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -228,17 +228,20 @@ export default function MyBookingsPage() {
 
             {selectedBooking && (
               <aside className="lg:col-span-1">
-                <div className="sticky top-24 overflow-hidden rounded-3xl border border-indigo-100 bg-[#EEF0FF] shadow-sm">
-                  <div className="flex flex-col items-center justify-center px-6 pt-6 pb-4">
-                    <div className="flex items-center gap-2 text-base font-bold text-[#4F46E5]">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#4F46E5] text-white">
+                <div className="sticky top-24 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+                  <div className="bg-gradient-to-r from-[#17152B] to-[#5145F5] px-6 py-5 text-white">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-base font-bold">
                         <Ticket className="h-4 w-4" />
+                        <span>Evently</span>
+                      </div>
+                      <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+                        Evently Pass
                       </span>
-                      <span>Evently</span>
                     </div>
                   </div>
 
-                  <div className="relative mx-6 overflow-hidden rounded-2xl bg-slate-900">
+                  <div className="relative mx-5 mt-5 overflow-hidden rounded-xl bg-slate-900">
                     <img
                       src={getEventImage(selectedBooking.event)}
                       alt={`${selectedBooking.event.name} pass cover`}
@@ -251,21 +254,18 @@ export default function MyBookingsPage() {
                     />
                   </div>
 
-                  <div className="relative border-b border-dashed border-indigo-200 px-6 py-4 text-center">
-                    <span className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full border border-indigo-100 bg-[#F8F9FC]" />
-                    <span className="absolute -bottom-3 -right-3 h-6 w-6 rounded-full border border-indigo-100 bg-[#F8F9FC]" />
+                  <div className="relative border-b border-dashed border-slate-200 px-6 py-4 text-center">
+                    <span className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full border border-slate-200/80 bg-[#F5F6FC]" />
+                    <span className="absolute -bottom-3 -right-3 h-6 w-6 rounded-full border border-slate-200/80 bg-[#F5F6FC]" />
 
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#4F46E5]">
-                      Evently Pass
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">
+                    <p className="text-sm font-semibold text-slate-900">
                       {`${selectedBooking.event.name} • ${formatEventDate(
                         selectedBooking.event.date_time
                       )}`}
                     </p>
                   </div>
 
-                  <div className="px-6 py-6 text-center">
+                  <div className="bg-[#F5F6FC]/60 px-6 py-6 text-center">
                     <DeterministicQrSvg bookingId={selectedBooking.id} />
                     <p className="mt-4 text-xs font-medium text-slate-500">
                       Booking ID

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
+  Flame,
   Heart,
   MapPin,
   Mic2,
@@ -145,13 +146,42 @@ const SHOWCASE_EVENTS = [
 ];
 
 const CATEGORY_TILES = [
-  { key: 'all', label: 'All Events', Icon: Sparkles },
-  { key: 'concert', label: 'Concerts', Icon: Music },
-  { key: 'conference', label: 'Conference', Icon: Mic2 },
-  { key: 'sports', label: 'Sports', Icon: Trophy },
-  { key: 'theatre', label: 'Theatre', Icon: Theater },
-  { key: 'comedy', label: 'Comedy', Icon: Smile },
-  { key: 'arts', label: 'Arts', Icon: Palette },
+  {
+    key: 'concert',
+    label: 'Concerts',
+    Icon: Music,
+    gradient: 'from-[#5145F5] to-[#3B30C8]',
+  },
+  {
+    key: 'sports',
+    label: 'Sports',
+    Icon: Trophy,
+    gradient: 'from-[#2563EB] to-[#1D4ED8]',
+  },
+  {
+    key: 'theatre',
+    label: 'Theatre',
+    Icon: Theater,
+    gradient: 'from-[#DB2777] to-[#BE185D]',
+  },
+  {
+    key: 'comedy',
+    label: 'Comedy',
+    Icon: Smile,
+    gradient: 'from-[#D97706] to-[#B45309]',
+  },
+  {
+    key: 'conference',
+    label: 'Conference',
+    Icon: Mic2,
+    gradient: 'from-[#0D9488] to-[#0F766E]',
+  },
+  {
+    key: 'arts',
+    label: 'Arts',
+    Icon: Palette,
+    gradient: 'from-[#6366F1] to-[#4338CA]',
+  },
 ];
 
 function computeCountdown(targetIso) {
@@ -170,8 +200,10 @@ function computeCountdown(targetIso) {
 }
 
 function formatShortDate(isoString) {
-  const date = new Date(isoString);
-  return date.toLocaleString('en-US', { month: 'short', day: 'numeric' });
+  return new Date(isoString).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+  });
 }
 
 function ExploreEventCard({
@@ -185,8 +217,8 @@ function ExploreEventCard({
   const isSellingFast = event.seats_available > 0 && event.seats_available <= 20;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-      <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+      <div className="relative aspect-video overflow-hidden bg-slate-900">
         <img
           src={getEventImage(event)}
           alt={event.name}
@@ -205,11 +237,11 @@ function ExploreEventCard({
           type="button"
           aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
           onClick={() => onToggleWishlist(event.id)}
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-sm transition-transform duration-200 hover:scale-110 active:scale-95"
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-sm transition-transform duration-200 hover:scale-110 active:scale-95"
         >
           <Heart
-            className={`h-4 w-4 transition-colors duration-200 ${
-              wishlisted ? 'fill-rose-500 text-rose-500' : 'text-slate-600'
+            className={`h-4 w-4 transition-all duration-200 ${
+              wishlisted ? 'scale-110 fill-rose-500 text-rose-500' : 'text-slate-600'
             }`}
           />
         </button>
@@ -226,8 +258,8 @@ function ExploreEventCard({
           >
             {!isSoldOut && !isSellingFast && (
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#16A36A] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#16A36A]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#12B981] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#12B981]" />
               </span>
             )}
             {isSoldOut
@@ -237,7 +269,7 @@ function ExploreEventCard({
               : 'Available'}
           </span>
 
-          <span className="rounded-full bg-slate-950/70 px-2.5 py-1 font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+          <span className="rounded-full bg-[#5145F5] px-2.5 py-1 font-semibold uppercase tracking-wide text-white shadow-sm">
             {event.category}
           </span>
         </div>
@@ -249,10 +281,10 @@ function ExploreEventCard({
             {event.name}
           </h3>
           <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-600">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#5145E8]" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#5145F5]" />
             <span className="truncate">{event.venue}</span>
           </p>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-1 text-xs text-slate-400">
             {formatEventDate(event.date_time)}
           </p>
         </div>
@@ -260,7 +292,7 @@ function ExploreEventCard({
         <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5">
           <div>
             <span className="text-[11px] text-slate-400">Starts at</span>
-            <p className="text-sm font-bold text-slate-900">
+            <p className="text-base font-bold text-slate-900">
               ₹{formatInr(event.ticket_price)}{' '}
               <span className="text-xs font-normal text-slate-500">onwards</span>
             </p>
@@ -269,7 +301,7 @@ function ExploreEventCard({
             type="button"
             disabled={demoLoading || isSoldOut}
             onClick={onBook}
-            className="rounded-xl bg-[#5145E8] px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+            className="rounded-xl bg-[#5145F5] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#4338CA] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
           >
             {isSoldOut ? 'Sold Out' : 'Book Now'}
           </button>
@@ -282,6 +314,7 @@ function ExploreEventCard({
 export default function ExplorePage() {
   const { isAuthenticated, loginAsDemo } = useAuth();
   const navigate = useNavigate();
+  const carouselRef = useRef(null);
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [countdown, setCountdown] = useState(() =>
@@ -364,6 +397,13 @@ export default function ExplorePage() {
     setAppliedFilters({ keyword: '', city: '', date: '' });
   };
 
+  const scrollCarousel = (direction) => {
+    carouselRef.current?.scrollBy?.({
+      left: direction * 340,
+      behavior: 'smooth',
+    });
+  };
+
   const hasActiveFilters =
     activeCategory !== 'all' ||
     Boolean(appliedFilters.keyword || appliedFilters.city || appliedFilters.date);
@@ -395,43 +435,33 @@ export default function ExplorePage() {
     return true;
   });
 
-  const trendingEvents = filteredEvents.slice(0, 4);
-  const nearYouEvents =
-    filteredEvents.length > 4
-      ? filteredEvents.slice(2, 6)
-      : filteredEvents;
-  const upcomingDeals =
-    filteredEvents.length > 4
-      ? filteredEvents.slice(4, 8)
-      : filteredEvents;
+  const trendingEvents = filteredEvents.slice(0, 3);
+  const nearYouEvents = filteredEvents.slice(0, 4);
+  const upcomingEvents = filteredEvents;
+  const dealEvents = filteredEvents.slice(-3);
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC]">
+    <div className="min-h-screen bg-[#F5F6FC]">
       <Navbar />
 
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#17152B] via-[#1E1B4B] to-[#17152B] text-white">
-        <img
-          key={activeSlide.id}
-          src={activeSlide.image_url}
-          alt={activeSlide.title}
-          className="absolute inset-0 h-full w-full object-cover opacity-25 transition-all duration-700"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#17152B]/95 via-[#17152B]/80 to-[#1E1B4B]/70" />
+      <section className="relative flex min-h-[460px] items-center overflow-hidden bg-gradient-to-br from-[#17152B] via-[#241B56] to-[#17152B] text-white">
+        <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-[#5145F5]/25 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#5145F5]/25 blur-3xl" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-rose-300 ring-1 ring-rose-400/30">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
-                  LIVE
+                  LIVE EVENTS
                 </span>
                 <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-200 backdrop-blur-sm">
                   {activeSlide.category}
                 </span>
               </div>
 
-              <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
+              <h1 className="text-4xl font-bold leading-tight tracking-tight lg:text-[42px]">
                 {activeSlide.title}
               </h1>
               <p className="max-w-xl text-sm text-slate-300 sm:text-base">
@@ -449,9 +479,9 @@ export default function ExplorePage() {
                 </span>
               </div>
 
-              <p className="text-sm font-semibold text-indigo-200">
+              <p className="text-base font-bold text-indigo-200">
                 ₹{formatInr(activeSlide.price)}{' '}
-                <span className="font-normal text-slate-300">onwards</span>
+                <span className="text-sm font-normal text-slate-300">onwards</span>
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -459,7 +489,7 @@ export default function ExplorePage() {
                   type="button"
                   disabled={demoLoading}
                   onClick={handleBookOrDemo}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#5145E8] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-[#4338CA] hover:shadow-indigo-500/40 disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#5145F5] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#5145F5]/40 transition hover:bg-[#4338CA] hover:shadow-[#5145F5]/60 disabled:opacity-60"
                 >
                   <span>Book Tickets</span>
                   <ArrowRight className="h-4 w-4" />
@@ -481,33 +511,36 @@ export default function ExplorePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-2.5 shadow-2xl backdrop-blur-md">
+                <div className="relative aspect-video overflow-hidden rounded-xl">
                   <img
+                    key={activeSlide.id}
                     src={activeSlide.image_url}
                     alt={activeSlide.title}
                     className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                   />
-                </div>
-                <div className="mt-3 grid grid-cols-4 gap-2 text-center">
-                  {[
-                    { label: 'Days', value: countdown.days },
-                    { label: 'Hrs', value: countdown.hours },
-                    { label: 'Mins', value: countdown.mins },
-                    { label: 'Secs', value: countdown.secs },
-                  ].map((unit) => (
-                    <div
-                      key={unit.label}
-                      className="rounded-xl bg-[#17152B]/80 px-2 py-2.5"
-                    >
-                      <p className="font-mono text-lg font-bold text-white sm:text-xl">
-                        {unit.value}
-                      </p>
-                      <p className="text-[10px] font-medium uppercase tracking-wider text-indigo-200">
-                        {unit.label}
-                      </p>
-                    </div>
-                  ))}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17152B]/90 via-transparent to-transparent" />
+
+                  <div className="absolute inset-x-3 bottom-3 grid grid-cols-4 gap-2 text-center">
+                    {[
+                      { label: 'DAYS', value: countdown.days },
+                      { label: 'HRS', value: countdown.hours },
+                      { label: 'MINS', value: countdown.mins },
+                      { label: 'SECS', value: countdown.secs },
+                    ].map((unit) => (
+                      <div
+                        key={unit.label}
+                        className="rounded-xl border border-white/15 bg-white/10 px-2 py-2 backdrop-blur-md"
+                      >
+                        <p className="font-mono text-lg font-bold text-white sm:text-xl">
+                          {unit.value}
+                        </p>
+                        <p className="text-[10px] font-semibold tracking-wider text-indigo-200">
+                          {unit.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -523,7 +556,7 @@ export default function ExplorePage() {
                   onClick={() => setSlideIndex(idx)}
                   className={`h-2 rounded-full transition-all ${
                     idx === slideIndex
-                      ? 'w-8 bg-[#5145E8]'
+                      ? 'w-8 bg-[#5145F5]'
                       : 'w-2 bg-white/30 hover:bg-white/50'
                   }`}
                 />
@@ -560,8 +593,8 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      <main className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6">
-        <section className="-mt-16 relative z-20 rounded-2xl border border-slate-100 bg-white p-5 shadow-lg sm:p-6">
+      <main className="mx-auto max-w-7xl space-y-12 px-4 pb-16 sm:px-6">
+        <section className="relative z-20 -mt-8 rounded-2xl border border-slate-100 bg-white p-5 shadow-xl sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-base font-bold text-slate-900">
               Find your next experience
@@ -570,7 +603,7 @@ export default function ExplorePage() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="text-xs font-semibold text-[#5145E8] hover:underline"
+                className="text-xs font-semibold text-[#5145F5] hover:underline"
               >
                 Reset
               </button>
@@ -579,67 +612,117 @@ export default function ExplorePage() {
 
           <form
             onSubmit={handleSearchSubmit}
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-4"
           >
-            <input
-              type="text"
-              aria-label="Search events"
-              value={searchKeyword}
-              onChange={(e) => setSearchKeyword(e.target.value)}
-              placeholder="Search concerts, sports, events..."
-              className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#5145E8] focus:outline-none"
-            />
+            <div>
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                SEARCH
+              </label>
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  aria-label="Search events"
+                  value={searchKeyword}
+                  onChange={(e) => setSearchKeyword(e.target.value)}
+                  placeholder="Search concerts, sports, events..."
+                  className="h-12 w-full rounded-xl border border-slate-200 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#5145F5] focus:outline-none"
+                />
+              </div>
+            </div>
 
-            <select
-              aria-label="Filter by city"
-              value={selectedCity}
-              onChange={(e) => setSelectedCity(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 focus:border-[#5145E8] focus:outline-none"
-            >
-              <option value="">All Cities</option>
-              <option value="Mumbai">Mumbai</option>
-              <option value="Delhi">Delhi</option>
-              <option value="Bengaluru">Bengaluru</option>
-            </select>
+            <div>
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                LOCATION
+              </label>
+              <select
+                aria-label="Filter by city"
+                value={selectedCity}
+                onChange={(e) => setSelectedCity(e.target.value)}
+                className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-700 focus:border-[#5145F5] focus:outline-none"
+              >
+                <option value="">All Cities</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Bengaluru">Bengaluru</option>
+              </select>
+            </div>
 
-            <input
-              type="date"
-              aria-label="Select date"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-700 focus:border-[#5145E8] focus:outline-none"
-            />
+            <div>
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                DATES
+              </label>
+              <input
+                type="date"
+                aria-label="Select date"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className="h-12 w-full rounded-xl border border-slate-200 px-3.5 text-sm text-slate-700 focus:border-[#5145F5] focus:outline-none"
+              />
+            </div>
 
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5145E8] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA]"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#5145F5] px-5 text-sm font-semibold text-white shadow-sm shadow-[#5145F5]/25 transition hover:bg-[#4338CA]"
             >
               <Search className="h-4 w-4" />
               <span>Search Events</span>
             </button>
           </form>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-slate-400">Popular:</span>
+            {[
+              { label: 'Concerts near me', action: () => setActiveCategory('concert') },
+              { label: 'Sports events', action: () => setActiveCategory('sports') },
+              { label: 'Weekend events', action: () => setActiveCategory('all') },
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={chip.action}
+                className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-[#5145F5]/40 hover:bg-[#5145F5]/5 hover:text-[#5145F5]"
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
         </section>
 
-        <section>
-          <h2 className="mb-4 text-lg font-bold text-slate-900">
-            Browse by Category
-          </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {CATEGORY_TILES.map(({ key, label, Icon }) => {
+        <section id="categories" className="scroll-mt-24">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-bold text-slate-900">
+              Browse by Category
+            </h2>
+            {activeCategory !== 'all' && (
+              <button
+                type="button"
+                onClick={() => setActiveCategory('all')}
+                className="text-xs font-semibold text-[#5145F5] hover:underline"
+              >
+                Show All
+              </button>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {CATEGORY_TILES.map(({ key, label, Icon, gradient }) => {
               const isActive = activeCategory === key;
               return (
                 <button
                   key={key}
                   type="button"
-                  onClick={() => setActiveCategory(key)}
-                  className={`flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-xs font-semibold transition-all ${
-                    isActive
-                      ? 'border-[#5145E8] bg-[#5145E8] text-white shadow-md'
-                      : 'border-slate-200/80 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50/40'
+                  onClick={() =>
+                    setActiveCategory((prev) => (prev === key ? 'all' : key))
+                  }
+                  className={`group flex flex-col items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-br ${gradient} p-5 text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+                    isActive ? 'ring-4 ring-[#5145F5]/30 scale-[1.02]' : ''
                   }`}
                 >
-                  <Icon className="h-5 w-5" />
-                  <span>{label}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="text-sm font-semibold">{label}</span>
                 </button>
               );
             })}
@@ -654,7 +737,7 @@ export default function ExplorePage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-3 rounded-xl bg-[#5145E8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#4338CA]"
+              className="mt-3 rounded-xl bg-[#5145F5] px-4 py-2 text-xs font-semibold text-white hover:bg-[#4338CA]"
             >
               Reset Filters
             </button>
@@ -662,17 +745,15 @@ export default function ExplorePage() {
         ) : (
           <>
             <section>
-              <div className="mb-5 flex items-center justify-between">
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900">
-                    Trending This Week
-                  </h2>
-                  <p className="text-sm text-slate-500">
-                    Most popular live experiences selling fast right now.
-                  </p>
-                </div>
+              <div className="mb-5">
+                <h2 className="text-xl font-bold text-slate-900">
+                  Trending This Week
+                </h2>
+                <p className="text-sm text-slate-500">
+                  Most popular live experiences selling fast right now.
+                </p>
               </div>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {trendingEvents.map((event) => (
                   <ExploreEventCard
                     key={`trend-${event.id}`}
@@ -694,42 +775,148 @@ export default function ExplorePage() {
                     : 'Events Near You'}
                 </h2>
                 <p className="text-sm text-slate-500">
-                  Handpicked venues and arenas around your city.
+                  Compact picks at top venues across your city.
                 </p>
               </div>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {nearYouEvents.map((event) => (
-                  <ExploreEventCard
+                  <div
                     key={`near-${event.id}`}
-                    event={event}
-                    wishlisted={Boolean(wishlistIds[event.id])}
-                    onToggleWishlist={toggleWishlist}
-                    onBook={handleBookOrDemo}
-                    demoLoading={demoLoading}
-                  />
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <div className="flex items-center gap-4 min-w-0">
+                      <img
+                        src={getEventImage(event)}
+                        alt={event.name}
+                        className="h-20 w-24 shrink-0 rounded-xl object-cover"
+                      />
+                      <div className="min-w-0">
+                        <span className="inline-block rounded-full bg-[#5145F5]/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-[#5145F5]">
+                          {event.category}
+                        </span>
+                        <h3 className="mt-1 truncate text-sm font-bold text-slate-900">
+                          {event.name}
+                        </h3>
+                        <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-slate-500">
+                          <MapPin className="h-3 w-3 shrink-0 text-[#5145F5]" />
+                          {event.venue}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="text-sm font-bold text-slate-900">
+                        ₹{formatInr(event.ticket_price)}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleBookOrDemo}
+                        className="mt-1.5 rounded-lg bg-[#5145F5] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#4338CA]"
+                      >
+                        Book
+                      </button>
+                    </div>
+                  </div>
                 ))}
               </div>
             </section>
 
             <section>
-              <div className="mb-5">
-                <h2 className="text-xl font-bold text-slate-900">
-                  Upcoming This Month &amp; Last-Minute Deals
-                </h2>
-                <p className="text-sm text-slate-500">
-                  Great seats at transparent prices before doors close.
-                </p>
+              <div className="mb-5 flex items-center justify-between">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900">
+                    Upcoming Events
+                  </h2>
+                  <p className="text-sm text-slate-500">
+                    Swipe through upcoming concerts, sports, and shows.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Scroll upcoming left"
+                    onClick={() => scrollCarousel(-1)}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Scroll upcoming right"
+                    onClick={() => scrollCarousel(1)}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {upcomingDeals.map((event) => (
-                  <ExploreEventCard
+
+              <div
+                ref={carouselRef}
+                className="flex gap-5 overflow-x-auto pb-3 scroll-smooth"
+              >
+                {upcomingEvents.map((event) => (
+                  <div key={`up-${event.id}`} className="w-80 shrink-0">
+                    <ExploreEventCard
+                      event={event}
+                      wishlisted={Boolean(wishlistIds[event.id])}
+                      onToggleWishlist={toggleWishlist}
+                      onBook={handleBookOrDemo}
+                      demoLoading={demoLoading}
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="overflow-hidden rounded-3xl bg-[#17152B] p-6 text-white shadow-xl sm:p-8">
+              <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5145F5] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+                    <Flame className="h-3.5 w-3.5" />
+                    Last-Minute Deals
+                  </span>
+                  <h2 className="mt-2.5 text-2xl font-bold">
+                    Final Seats Before Doors Close
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleBookOrDemo}
+                  className="inline-flex items-center gap-2 self-start rounded-xl bg-[#5145F5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] sm:self-auto"
+                >
+                  <span>Grab Tickets</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-3">
+                {dealEvents.map((event) => (
+                  <div
                     key={`deal-${event.id}`}
-                    event={event}
-                    wishlisted={Boolean(wishlistIds[event.id])}
-                    onToggleWishlist={toggleWishlist}
-                    onBook={handleBookOrDemo}
-                    demoLoading={demoLoading}
-                  />
+                    className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
+                  >
+                    <div>
+                      <span className="text-xs font-semibold uppercase text-indigo-300">
+                        {event.category}
+                      </span>
+                      <h3 className="mt-1 text-base font-bold text-white">
+                        {event.name}
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-300">{event.venue}</p>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                      <span className="text-sm font-bold text-white">
+                        ₹{formatInr(event.ticket_price)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleBookOrDemo}
+                        className="rounded-lg bg-[#5145F5] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#4338CA]"
+                      >
+                        Book Now
+                      </button>
+                    </div>
+                  </div>
                 ))}
               </div>
             </section>

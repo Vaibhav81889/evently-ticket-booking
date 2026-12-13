@@ -98,7 +98,7 @@ describe('My Bookings History & Cancellation', () => {
     expect(screen.getByText('EVT-JAZZ-01')).toBeInTheDocument();
     expect(screen.getByText('Blue Note Hall')).toBeInTheDocument();
     expect(screen.getByText(/2 tickets/i)).toBeInTheDocument();
-    expect(screen.getByText(/\$150\.00/)).toBeInTheDocument();
+    expect(screen.getByText(/₹150\.00/)).toBeInTheDocument();
     expect(screen.getByText(/^confirmed$/i)).toBeInTheDocument();
 
     expect(screen.getByText('Hamlet Live')).toBeInTheDocument();

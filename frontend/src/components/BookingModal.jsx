@@ -47,12 +47,12 @@ export default function BookingModal({ event, onClose, onBooked }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-modal-title"
-        className="w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-xl"
+        className="w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl"
       >
         <div className="grid md:grid-cols-5">
-          <div className="flex flex-col justify-between bg-[#F8F9FC] p-6 md:col-span-2">
+          <div className="flex flex-col justify-between bg-[#17152B] p-6 text-white md:col-span-2">
             <div>
-              <div className="relative flex h-28 items-end overflow-hidden rounded-2xl bg-slate-900 p-4 text-white">
+              <div className="relative flex aspect-video items-end overflow-hidden rounded-xl bg-slate-900 p-3 text-white">
                 <img
                   src={getEventImage(event)}
                   alt={event.name}
@@ -61,20 +61,20 @@ export default function BookingModal({ event, onClose, onBooked }) {
                   }}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent" />
                 <span className="relative z-10 rounded-md bg-white/20 px-2 py-0.5 font-mono text-xs backdrop-blur-sm">
                   {event.event_code}
                 </span>
               </div>
 
-              <div className="mt-4 flex gap-2 border-b border-slate-200 pb-2 text-xs font-semibold">
+              <div className="mt-4 flex gap-3 border-b border-white/10 pb-2 text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => setActiveTab('about')}
                   className={
                     activeTab === 'about'
-                      ? 'text-[#4F46E5]'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'text-indigo-300'
+                      : 'text-slate-400 hover:text-white'
                   }
                 >
                   About
@@ -84,8 +84,8 @@ export default function BookingModal({ event, onClose, onBooked }) {
                   onClick={() => setActiveTab('venue')}
                   className={
                     activeTab === 'venue'
-                      ? 'text-[#4F46E5]'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'text-indigo-300'
+                      : 'text-slate-400 hover:text-white'
                   }
                 >
                   Venue
@@ -93,19 +93,19 @@ export default function BookingModal({ event, onClose, onBooked }) {
               </div>
 
               {activeTab === 'about' ? (
-                <div className="mt-3 space-y-2 text-xs text-slate-600">
+                <div className="mt-3 space-y-2 text-xs text-slate-300">
                   <p>
                     Instant digital pass issued upon confirmation with guaranteed seat reservation.
                   </p>
-                  <p className="flex items-center gap-1.5 text-slate-700">
-                    <CalendarDays className="h-3.5 w-3.5 text-[#4F46E5]" />
+                  <p className="flex items-center gap-1.5 text-slate-200">
+                    <CalendarDays className="h-3.5 w-3.5 text-indigo-300" />
                     <span>{formatEventDate(event.date_time)}</span>
                   </p>
                 </div>
               ) : (
-                <div className="mt-3 space-y-2 text-xs text-slate-600">
-                  <p className="flex items-center gap-1.5 font-medium text-slate-800">
-                    <MapPin className="h-3.5 w-3.5 text-[#4F46E5]" />
+                <div className="mt-3 space-y-2 text-xs text-slate-300">
+                  <p className="flex items-center gap-1.5 font-medium text-white">
+                    <MapPin className="h-3.5 w-3.5 text-indigo-300" />
                     <span>{event.venue}</span>
                   </p>
                   <p>Doors open 45 minutes prior to event start.</p>
@@ -114,13 +114,13 @@ export default function BookingModal({ event, onClose, onBooked }) {
             </div>
 
             <div className="mt-6">
-              <div className="flex justify-between text-xs font-medium text-slate-600">
+              <div className="flex justify-between text-xs font-medium text-slate-300">
                 <span>Availability</span>
                 <span>{event.seats_available} seats available</span>
               </div>
-              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+              <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
                 <div
-                  className="h-full rounded-full bg-[#4F46E5]"
+                  className="h-full rounded-full bg-[#12B981]"
                   style={{ width: `${remainingRatio}%` }}
                 />
               </div>
@@ -130,7 +130,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
           <div className="p-6 md:col-span-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="inline-block rounded-full bg-[#EEF0FF] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#4F46E5]">
+                <span className="inline-block rounded-full bg-[#5145F5]/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#5145F5]">
                   {event.category}
                 </span>
                 <h2
@@ -153,9 +153,9 @@ export default function BookingModal({ event, onClose, onBooked }) {
               </button>
             </div>
 
-            <div className="mt-4 flex items-center justify-between rounded-xl bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700">
+            <div className="mt-4 flex items-center justify-between rounded-xl bg-[#12B981]/10 px-3.5 py-2 text-xs font-semibold text-[#12B981]">
               <span>{event.seats_available} seats available</span>
-              <span>₹{formatInr(unitPrice)} / ticket</span>
+              <span>{formatInr(unitPrice)} INR / ticket</span>
             </div>
 
             <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 p-3.5">
@@ -206,7 +206,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
 
             <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4">
               <span className="text-sm font-medium text-slate-600">Total Amount</span>
-              <span className="text-2xl font-bold text-slate-900">${totalPrice}</span>
+              <span className="text-2xl font-bold text-slate-900">₹{totalPrice}</span>
             </div>
 
             {error && (
@@ -231,14 +231,14 @@ export default function BookingModal({ event, onClose, onBooked }) {
                 aria-label="Confirm Booking"
                 disabled={submitting || event.seats_available === 0}
                 onClick={handleConfirm}
-                className="flex-1 rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-50"
+                className="flex-1 rounded-xl bg-[#5145F5] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4338CA] disabled:opacity-50"
               >
                 {submitting ? 'Booking...' : 'Book Tickets'}
               </button>
             </div>
 
             <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#12B981]" />
               <span>Secure booking • Instant confirmation</span>
             </p>
           </div>

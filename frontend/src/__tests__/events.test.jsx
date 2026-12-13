@@ -187,10 +187,10 @@ describe('Events Catalog, Search & Booking Flow', () => {
     await user.click(screen.getByRole('button', { name: /book tickets/i }));
 
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText(/\$75\.00/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/₹75\.00/)).toBeInTheDocument();
 
     await user.click(within(dialog).getByRole('button', { name: /increase tickets/i }));
-    expect(within(dialog).getByText(/\$150\.00/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/₹150\.00/)).toBeInTheDocument();
 
     await user.click(within(dialog).getByRole('button', { name: /confirm booking/i }));
 

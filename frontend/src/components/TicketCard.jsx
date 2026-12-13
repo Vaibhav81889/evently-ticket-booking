@@ -17,7 +17,7 @@ export default function TicketCard({
     <article
       className={`overflow-hidden rounded-2xl border bg-white p-5 shadow-sm transition ${
         selected
-          ? 'border-[#4F46E5] ring-2 ring-[#EEF0FF]'
+          ? 'border-[#5145F5] ring-2 ring-[#5145F5]/15'
           : 'border-slate-200/80 hover:border-slate-300'
       }`}
     >
@@ -44,7 +44,7 @@ export default function TicketCard({
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
                   isConfirmed
-                    ? 'bg-emerald-50 text-emerald-700'
+                    ? 'bg-[#12B981]/10 text-[#12B981]'
                     : 'bg-rose-50 text-rose-700'
                 }`}
               >
@@ -76,11 +76,11 @@ export default function TicketCard({
         <div className="flex flex-row items-center justify-between gap-3 border-t border-dashed border-slate-200 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
           <div className="text-left sm:text-right">
             <p className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-              <Ticket className="h-3.5 w-3.5 text-[#4F46E5]" />
+              <Ticket className="h-3.5 w-3.5 text-[#5145F5]" />
               {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
             </p>
             <p className="text-lg font-bold text-slate-900">
-              ${Number(booking.total_price).toFixed(2)}
+              ₹{Number(booking.total_price).toFixed(2)}
             </p>
           </div>
 
