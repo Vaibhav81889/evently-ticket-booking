@@ -112,12 +112,6 @@ export default function Navbar() {
             >
               Sign In
             </button>
-            <Link
-              to="/register"
-              className="hidden rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 sm:inline-block"
-            >
-              Register
-            </Link>
             <button
               type="button"
               disabled={demoLoading}
