@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Ticket } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -123,12 +124,10 @@ export default function RegisterPage() {
               >
                 Password
               </label>
-              <input
+              <PasswordInput
                 id="register-password"
-                type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                 placeholder="At least 8 characters"
                 required
               />

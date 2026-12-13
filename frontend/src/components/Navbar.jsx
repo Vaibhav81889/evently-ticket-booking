@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bell, ChevronDown, LogOut, Sparkles, Ticket } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import SignInModal from './SignInModal';
 
 export default function Navbar() {
   const { user, logout, loginAsDemo } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [demoLoading, setDemoLoading] = useState(false);
+  const [signInOpen, setSignInOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
@@ -103,12 +105,13 @@ export default function Navbar() {
           </div>
         ) : (
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              to="/login"
+            <button
+              type="button"
+              onClick={() => setSignInOpen(true)}
               className="rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               Sign In
-            </Link>
+            </button>
             <Link
               to="/register"
               className="hidden rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 sm:inline-block"
@@ -127,6 +130,7 @@ export default function Navbar() {
           </div>
         )}
       </div>
+      <SignInModal isOpen={signInOpen} onClose={() => setSignInOpen(false)} />
     </header>
   );
 }
