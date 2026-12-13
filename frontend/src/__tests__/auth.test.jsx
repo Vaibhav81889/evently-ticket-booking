@@ -256,6 +256,7 @@ describe('Auth Flow & Route Guards', () => {
     expect(screen.getByText('Alice Smith')).toBeInTheDocument();
     expect(screen.getByText(/user/i)).toBeInTheDocument();
 
+    await user.click(screen.getByRole('button', { name: /alice smith/i }));
     await user.click(screen.getByRole('button', { name: /log ?out|sign out/i }));
 
     expect(localStorage.getItem('evently_token')).toBeNull();

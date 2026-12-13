@@ -4,6 +4,8 @@ import {
   ArrowRight,
   CalendarDays,
   Heart,
+  LayoutGrid,
+  Map as MapIcon,
   MapPin,
   Mic2,
   Music,
@@ -17,6 +19,7 @@ import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import { formatEventDate, formatInr } from '../components/EventCard';
 import { getEventImage } from '../utils/eventImages';
+import EventMap from '../components/EventMap';
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1600&q=80';
@@ -203,6 +206,7 @@ export default function ExplorePage() {
   const navigate = useNavigate();
 
   const [activeCategory, setActiveCategory] = useState('all');
+  const [viewMode, setViewMode] = useState('grid');
   const [wishlistIds, setWishlistIds] = useState({});
   const [events, setEvents] = useState(SHOWCASE_EVENTS);
   const [demoLoading, setDemoLoading] = useState(false);
@@ -394,34 +398,66 @@ export default function ExplorePage() {
         </section>
 
         <section>
-          <div className="mb-6 flex items-end justify-between">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-2xl font-bold text-white">Top Events</h2>
               <p className="mt-1 text-sm text-slate-400">
                 Most popular live experiences trending this week.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleBookOrDemo}
-              className="text-sm font-semibold text-[#A78BFA] hover:text-white"
-            >
-              View All →
-            </button>
+            <div className="flex items-center gap-3">
+              <div className="inline-flex rounded-full border border-white/10 bg-[#131126] p-1">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    viewMode === 'grid'
+                      ? 'bg-[#7C3AED] text-white'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                  Grid
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('map')}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    viewMode === 'map'
+                      ? 'bg-[#7C3AED] text-white'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <MapIcon className="h-3.5 w-3.5" />
+                  Map (OSM)
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={handleBookOrDemo}
+                className="text-sm font-semibold text-[#A78BFA] hover:text-white"
+              >
+                View All →
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredEvents.slice(0, 3).map((event) => (
-              <DarkShowcaseCard
-                key={`top-${event.id}`}
-                event={event}
-                wishlisted={Boolean(wishlistIds[event.id])}
-                onToggleWishlist={toggleWishlist}
-                onBook={handleBookOrDemo}
-                demoLoading={demoLoading}
-              />
-            ))}
-          </div>
+          {viewMode === 'map' ? (
+            <EventMap events={filteredEvents} onSelectEvent={handleBookOrDemo} />
+          ) : (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredEvents.slice(0, 3).map((event) => (
+                <DarkShowcaseCard
+                  key={`top-${event.id}`}
+                  event={event}
+                  wishlisted={Boolean(wishlistIds[event.id])}
+                  onToggleWishlist={toggleWishlist}
+                  onBook={handleBookOrDemo}
+                  demoLoading={demoLoading}
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         {concertEvents.length > 0 && (
