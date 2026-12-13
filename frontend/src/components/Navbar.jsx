@@ -12,8 +12,8 @@ export default function Navbar() {
   const [signInOpen, setSignInOpen] = useState(false);
 
   const handleLogout = () => {
+    navigate('/', { replace: true });
     logout();
-    navigate('/login');
   };
 
   const handleDemoLogin = async () => {

@@ -246,7 +246,7 @@ describe('Auth Flow & Route Guards', () => {
         <AuthProvider>
           <Navbar />
           <Routes>
-            <Route path="/login" element={<div>Logged Out Screen</div>} />
+            <Route path="/" element={<div>Logged Out Screen</div>} />
             <Route path="/events" element={<div>Events Page</div>} />
           </Routes>
         </AuthProvider>
