@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { Sparkles, Ticket, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -63,13 +64,13 @@ export default function SignInModal({ isOpen, onClose }) {
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm sm:p-6">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="signin-modal-title"
-        className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-xl"
+        className="relative my-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
       >
         <button
           type="button"
@@ -170,6 +171,7 @@ export default function SignInModal({ isOpen, onClose }) {
           </Link>
         </p>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
