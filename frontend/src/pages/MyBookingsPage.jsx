@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Ticket } from 'lucide-react';
+import { CheckCircle2, Download, Ticket } from 'lucide-react';
 import { cancelBooking, fetchMyBookings } from '../api/bookings';
+import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import TicketCard from '../components/TicketCard';
 import { formatEventDate } from '../components/EventCard';
 import { getEventImage } from '../utils/eventImages';
+import { downloadTicketPdf } from '../utils/downloadTicketPdf';
 
 function isFinderCell(row, col, topRow, leftCol) {
   const r = row - topRow;
@@ -80,11 +82,13 @@ function DeterministicQrSvg({ bookingId }) {
 }
 
 export default function MyBookingsPage() {
+  const { user } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [selectedBookingId, setSelectedBookingId] = useState(null);
   const [activeTab, setActiveTab] = useState('all');
   const [loading, setLoading] = useState(true);
   const [cancellingId, setCancellingId] = useState(null);
+  const [downloadingId, setDownloadingId] = useState(null);
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
 
@@ -129,6 +133,18 @@ export default function MyBookingsPage() {
       setError(err.message || 'Could not cancel booking.');
     } finally {
       setCancellingId(null);
+    }
+  };
+
+  const handleDownloadPdf = async (booking) => {
+    setError('');
+    setDownloadingId(booking.id);
+    try {
+      await downloadTicketPdf({ booking, event: booking.event, user });
+    } catch (err) {
+      setError(err.message || 'Could not generate PDF ticket.');
+    } finally {
+      setDownloadingId(null);
     }
   };
 
@@ -222,6 +238,8 @@ export default function MyBookingsPage() {
                   onSelect={(b) => setSelectedBookingId(b.id)}
                   onCancel={handleCancel}
                   cancelling={cancellingId === booking.id}
+                  onDownloadPdf={handleDownloadPdf}
+                  downloadingPdf={downloadingId === booking.id}
                 />
               ))}
             </section>
@@ -273,6 +291,21 @@ export default function MyBookingsPage() {
                     <p className="font-mono text-sm font-bold text-[#A78BFA]">
                       EVT-{selectedBooking.id}
                     </p>
+                    {selectedBooking.status === 'confirmed' && (
+                      <button
+                        type="button"
+                        disabled={downloadingId === selectedBooking.id}
+                        onClick={() => handleDownloadPdf(selectedBooking)}
+                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#6D28D9] disabled:opacity-50"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span>
+                          {downloadingId === selectedBooking.id
+                            ? 'Generating PDF...'
+                            : 'Download PDF'}
+                        </span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </aside>

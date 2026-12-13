@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin, Ticket } from 'lucide-react';
+import { CalendarDays, Download, MapPin, Ticket } from 'lucide-react';
 import { formatEventDate } from './EventCard';
 import { getEventImage } from '../utils/eventImages';
 
@@ -8,6 +8,8 @@ export default function TicketCard({
   onSelect,
   onCancel,
   cancelling,
+  onDownloadPdf,
+  downloadingPdf,
 }) {
   const isConfirmed = booking.status === 'confirmed';
   const isUpcoming = new Date(booking.event.date_time) > new Date();
@@ -84,7 +86,7 @@ export default function TicketCard({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             {onSelect && (
               <button
                 type="button"
@@ -92,6 +94,18 @@ export default function TicketCard({
                 className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
               >
                 View Ticket
+              </button>
+            )}
+
+            {isConfirmed && onDownloadPdf && (
+              <button
+                type="button"
+                disabled={downloadingPdf}
+                onClick={() => onDownloadPdf(booking)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6D28D9] disabled:opacity-50"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>{downloadingPdf ? 'Generating PDF...' : 'Download PDF'}</span>
               </button>
             )}
 
