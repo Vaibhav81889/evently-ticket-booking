@@ -54,22 +54,22 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="event-form-title"
-        className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl"
+        className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#131126] p-6 text-white shadow-2xl"
       >
         <div className="flex items-center justify-between">
-          <h2 id="event-form-title" className="text-xl font-bold text-slate-900">
+          <h2 id="event-form-title" className="text-xl font-bold text-white">
             {isEditing ? 'Edit Event' : 'Create Event'}
           </h2>
           <button
             type="button"
             aria-label="Close event modal"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -78,7 +78,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
         {error && (
           <div
             role="alert"
-            className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
+            className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300"
           >
             {error}
           </div>
@@ -89,7 +89,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
             <div>
               <label
                 htmlFor="event-code"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
               >
                 Event Code
               </label>
@@ -99,14 +99,14 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 required
                 value={form.event_code}
                 onChange={handleChange('event_code')}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="event-category"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
               >
                 Category
               </label>
@@ -117,7 +117,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 value={form.category}
                 onChange={handleChange('category')}
                 placeholder="concert, conference..."
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#7C3AED] focus:outline-none"
               />
             </div>
           </div>
@@ -125,7 +125,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
           <div>
             <label
               htmlFor="event-name"
-              className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+              className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
             >
               Event Name
             </label>
@@ -135,14 +135,14 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
               required
               value={form.name}
               onChange={handleChange('name')}
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="event-venue"
-              className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+              className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
             >
               Venue
             </label>
@@ -152,7 +152,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
               required
               value={form.venue}
               onChange={handleChange('venue')}
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
             />
           </div>
 
@@ -160,7 +160,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
             <div>
               <label
                 htmlFor="event-date"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
               >
                 Date &amp; Time
               </label>
@@ -170,14 +170,14 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 required
                 value={form.date_time}
                 onChange={handleChange('date_time')}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="event-price"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
               >
                 Ticket Price
               </label>
@@ -189,14 +189,14 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 required
                 value={form.ticket_price}
                 onChange={handleChange('ticket_price')}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="event-seats"
-                className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
               >
                 Seats Available
               </label>
@@ -208,7 +208,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 required
                 value={form.seats_available}
                 onChange={handleChange('seats_available')}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
               />
             </div>
           </div>
@@ -216,7 +216,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
           <div>
             <label
               htmlFor="event-image-url"
-              className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+              className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
             >
               Image URL
             </label>
@@ -226,7 +226,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
               value={form.image_url}
               onChange={handleChange('image_url')}
               placeholder="https://..."
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#7C3AED] focus:outline-none"
             />
           </div>
 
@@ -234,14 +234,14 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="rounded-full bg-[#7C3AED] px-5 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9] disabled:opacity-50"
             >
               {submitting ? 'Saving...' : 'Save Event'}
             </button>

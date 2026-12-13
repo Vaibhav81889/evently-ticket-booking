@@ -16,11 +16,11 @@ const EMPTY_FILTERS = {
 };
 
 const CATEGORY_PILLS = [
-  { key: '', label: 'All Events', activeClass: 'bg-[#5145F5] text-white' },
-  { key: 'concert', label: 'Concerts', activeClass: 'bg-[#5145F5] text-white' },
-  { key: 'conference', label: 'Conference', activeClass: 'bg-[#0D9488] text-white' },
-  { key: 'sports', label: 'Sports', activeClass: 'bg-[#2563EB] text-white' },
-  { key: 'theatre', label: 'Theatre', activeClass: 'bg-[#DB2777] text-white' },
+  { key: '', label: 'All Events' },
+  { key: 'concert', label: 'Concerts' },
+  { key: 'conference', label: 'Conference' },
+  { key: 'sports', label: 'Sports' },
+  { key: 'theatre', label: 'Theatre' },
 ];
 
 export default function EventsPage() {
@@ -115,45 +115,23 @@ export default function EventsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F6FC]">
+    <div className="min-h-screen bg-[#0B0914] text-white">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <section className="relative mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-[#17152B] via-[#241B56] to-[#17152B] p-6 text-white shadow-lg sm:p-10">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#5145F5]/25 blur-2xl" />
+        <section className="relative mb-8 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#131126] via-[#2E1065]/70 to-[#131126] p-6 shadow-xl sm:p-10">
+          <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#7C3AED]/25 blur-3xl" />
           <div className="relative z-10 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#A78BFA]">
               <Sparkles className="h-3.5 w-3.5" />
               DISCOVER • BOOK • EXPERIENCE
             </span>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               Discover Events Near You
             </h1>
             <p className="mt-2 text-sm text-slate-300 sm:text-base">
               Concerts, conferences, sports, theatre and more — all in one place.
             </p>
-
-            <form
-              onSubmit={handleSearch}
-              className="mt-6 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-sm sm:flex-row sm:items-center"
-            >
-              <input
-                type="text"
-                aria-label="Quick search"
-                value={filters.name}
-                onChange={handleFilterChange('name')}
-                placeholder="Search events, venues or artists..."
-                className="flex-1 rounded-xl px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Explore Events"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#5145F5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA]"
-              >
-                <Search className="h-4 w-4" />
-                Explore
-              </button>
-            </form>
           </div>
         </section>
 
@@ -165,10 +143,10 @@ export default function EventsPage() {
                 key={pill.label}
                 type="button"
                 onClick={() => handleCategoryPill(pill.key)}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                   isActive
-                    ? `${pill.activeClass} shadow-sm`
-                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    ? 'bg-[#7C3AED] text-white shadow-lg shadow-[#7C3AED]/30'
+                    : 'border border-white/10 bg-[#131126] text-slate-300 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {pill.label}
@@ -177,13 +155,13 @@ export default function EventsPage() {
           })}
         </section>
 
-        <section className="mb-6 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+        <section className="mb-6 rounded-2xl border border-white/10 bg-[#131126] p-5 shadow-xl">
           <form onSubmit={handleSearch} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
                 <label
                   htmlFor="filter-name"
-                  className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                  className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
                 >
                   Event Name
                 </label>
@@ -193,14 +171,14 @@ export default function EventsPage() {
                   value={filters.name}
                   onChange={handleFilterChange('name')}
                   placeholder="Search by name..."
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="filter-venue"
-                  className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                  className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
                 >
                   Venue
                 </label>
@@ -210,14 +188,14 @@ export default function EventsPage() {
                   value={filters.venue}
                   onChange={handleFilterChange('venue')}
                   placeholder="Search by venue..."
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="filter-category"
-                  className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                  className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
                 >
                   Category
                 </label>
@@ -225,7 +203,7 @@ export default function EventsPage() {
                   id="filter-category"
                   value={filters.category}
                   onChange={handleFilterChange('category')}
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
                 >
                   <option value="">All Categories</option>
                   <option value="concert">Concert</option>
@@ -239,7 +217,7 @@ export default function EventsPage() {
                 <div>
                   <label
                     htmlFor="filter-min-price"
-                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
                   >
                     Min Price
                   </label>
@@ -251,13 +229,13 @@ export default function EventsPage() {
                     value={filters.min_price}
                     onChange={handleFilterChange('min_price')}
                     placeholder="0"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="filter-max-price"
-                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
                   >
                     Max Price
                   </label>
@@ -268,8 +246,8 @@ export default function EventsPage() {
                     step="0.01"
                     value={filters.max_price}
                     onChange={handleFilterChange('max_price')}
-                    placeholder="500"
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                    placeholder="5000"
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none"
                   />
                 </div>
               </div>
@@ -280,7 +258,7 @@ export default function EventsPage() {
                 <div>
                   <label
                     htmlFor="filter-date-from"
-                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
                   >
                     From Date
                   </label>
@@ -289,13 +267,13 @@ export default function EventsPage() {
                     type="datetime-local"
                     value={filters.date_from}
                     onChange={handleFilterChange('date_from')}
-                    className="mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                    className="mt-1 rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="filter-date-to"
-                    className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+                    className="block text-xs font-semibold uppercase tracking-wide text-slate-400"
                   >
                     To Date
                   </label>
@@ -304,7 +282,7 @@ export default function EventsPage() {
                     type="datetime-local"
                     value={filters.date_to}
                     onChange={handleFilterChange('date_to')}
-                    className="mt-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#4F46E5] focus:outline-none"
+                    className="mt-1 rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
                   />
                 </div>
               </div>
@@ -313,13 +291,13 @@ export default function EventsPage() {
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-white/10"
                 >
                   Clear
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#5145F5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#4338CA]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#6D28D9]"
                 >
                   <Search className="h-4 w-4" />
                   Search
@@ -330,7 +308,7 @@ export default function EventsPage() {
         </section>
 
         {confirmationMessage && (
-          <div className="mb-6 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+          <div className="mb-6 flex items-center gap-2 rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-4 py-3 text-sm font-medium text-[#10B981]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{confirmationMessage}</span>
           </div>
@@ -339,22 +317,22 @@ export default function EventsPage() {
         {error && (
           <div
             role="alert"
-            className="mb-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+            className="mb-6 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
           >
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="py-12 text-center text-sm text-slate-500">
+          <div className="py-12 text-center text-sm text-slate-400">
             Loading upcoming events...
           </div>
         ) : events.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-12 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border-dashed border-white/15 bg-[#131126] py-12 text-center text-sm text-slate-400">
             No upcoming events match your search.
           </div>
         ) : (
-          <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <section className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
               <EventCard
                 key={event.id}

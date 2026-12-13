@@ -38,21 +38,21 @@ export default function Navbar() {
   const navLinkClass = (path) => {
     const isActive = location.pathname === path;
     return isActive
-      ? 'rounded-xl bg-[#5145F5]/10 px-4 py-2 text-sm font-semibold text-[#5145F5] transition'
-      : 'rounded-xl px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900';
+      ? 'rounded-full bg-[#7C3AED]/20 px-4 py-2 text-sm font-semibold text-[#A78BFA] ring-1 ring-[#7C3AED]/40 transition'
+      : 'rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white';
   };
 
   const userInitial = user?.name?.trim()?.charAt(0)?.toUpperCase() || 'U';
 
   return (
-    <header className="sticky top-0 z-40 h-[68px] border-b border-slate-200/70 bg-white/95 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-40 h-[68px] border-b border-white/10 bg-[#0B0914]/90 text-white backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-7">
           <Link
             to="/"
-            className="flex items-center gap-3 text-xl font-bold tracking-tight text-slate-900"
+            className="flex items-center gap-3 text-xl font-bold tracking-tight text-white"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#5145F5] text-white shadow-sm shadow-[#5145F5]/30">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7C3AED] text-white shadow-lg shadow-[#7C3AED]/40">
               <Ticket className="h-5 w-5" />
             </span>
             <span>Evently</span>
@@ -63,13 +63,18 @@ export default function Navbar() {
               Explore
             </Link>
             {!user && (
-              <button
-                type="button"
-                onClick={handleCategoriesClick}
-                className="hidden rounded-xl px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 sm:inline-block"
-              >
-                Categories
-              </button>
+              <>
+                <Link to="/events" className={navLinkClass('/events')}>
+                  Events
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleCategoriesClick}
+                  className="hidden rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white sm:inline-block"
+                >
+                  Categories
+                </button>
+              </>
             )}
             {user && (
               <>
@@ -94,19 +99,19 @@ export default function Navbar() {
             <button
               type="button"
               aria-label="Notifications"
-              className="hidden h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 sm:inline-flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/10 hover:text-white sm:inline-flex"
             >
               <Bell className="h-4 w-4" />
             </button>
 
-            <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-2.5 py-1.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#5145F5] text-xs font-bold text-white">
+            <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#131126] px-2.5 py-1.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#7C3AED] text-xs font-bold text-white">
                 {userInitial}
               </span>
-              <span className="hidden text-sm font-semibold text-slate-800 sm:inline">
+              <span className="hidden text-sm font-semibold text-white sm:inline">
                 {user.name}
               </span>
-              <span className="rounded-full bg-[#5145F5]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#5145F5]">
+              <span className="rounded-full bg-[#7C3AED]/20 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#A78BFA]">
                 {user.role}
               </span>
               <ChevronDown className="hidden h-3.5 w-3.5 text-slate-400 sm:inline" />
@@ -115,7 +120,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-white"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Log out</span>
@@ -127,15 +132,15 @@ export default function Navbar() {
               type="button"
               disabled={demoLoading}
               onClick={handleDemoLogin}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10 disabled:opacity-60"
             >
-              <Sparkles className="h-4 w-4 text-[#5145F5]" />
+              <Sparkles className="h-4 w-4 text-[#A78BFA]" />
               <span>{demoLoading ? 'Signing in...' : 'Demo Login'}</span>
             </button>
             <button
               type="button"
               onClick={() => setSignInOpen(true)}
-              className="rounded-xl bg-[#5145F5] px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-[#5145F5]/25 transition hover:bg-[#4338CA]"
+              className="rounded-full bg-[#7C3AED] px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-[#7C3AED]/30 transition hover:bg-[#6D28D9]"
             >
               Sign In
             </button>

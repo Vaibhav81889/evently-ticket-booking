@@ -2,18 +2,18 @@ export default function DeleteConfirmModal({ event, onCancel, onConfirm, deletin
   if (!event) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-modal-title"
-        className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl"
+        className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#131126] p-6 text-white shadow-2xl"
       >
-        <h2 id="delete-modal-title" className="text-lg font-bold text-slate-900">
+        <h2 id="delete-modal-title" className="text-lg font-bold text-white">
           Delete Event
         </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          Are you sure you want to delete <span className="font-semibold">{event.name}</span>?
+        <p className="mt-2 text-sm text-slate-300">
+          Are you sure you want to delete <span className="font-semibold text-white">{event.name}</span>?
           This action cannot be undone.
         </p>
 
@@ -21,7 +21,7 @@ export default function DeleteConfirmModal({ event, onCancel, onConfirm, deletin
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10"
           >
             Cancel
           </button>
@@ -29,7 +29,7 @@ export default function DeleteConfirmModal({ event, onCancel, onConfirm, deletin
             type="button"
             disabled={deleting}
             onClick={onConfirm}
-            className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+            className="rounded-full bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
           >
             {deleting ? 'Deleting...' : 'Confirm Delete'}
           </button>
