@@ -1,19 +1,30 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Sparkles, Ticket, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import PasswordInput from './PasswordInput';
 
-export default function SignInModal({ isOpen, onClose }) {
-  const { login, loginAsDemo } = useAuth();
+export default function SignInModal({
+  isOpen,
+  onClose,
+  initialMode = 'signin',
+}) {
+  const { login, register, loginAsDemo } = useAuth();
   const navigate = useNavigate();
 
+  const [mode, setMode] = useState(initialMode);
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [demoLoading, setDemoLoading] = useState(false);
+
+  useEffect(() => {
+    setMode(initialMode);
+    setError('');
+  }, [isOpen, initialMode]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -28,7 +39,12 @@ export default function SignInModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e) => {
+  const switchMode = (nextMode) => {
+    setMode(nextMode);
+    setError('');
+  };
+
+  const handleSignInSubmit = async (e) => {
     e.preventDefault();
     setError('');
     if (!email.trim() || !password) {
@@ -50,6 +66,43 @@ export default function SignInModal({ isOpen, onClose }) {
     }
   };
 
+  const handleRegisterSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+
+    if (!name.trim()) {
+      setError('Name must not be blank.');
+      return;
+    }
+    if (!email.trim() || !email.includes('@')) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const credentials = {
+        email: email.trim(),
+        password,
+      };
+      await register({
+        name: name.trim(),
+        ...credentials,
+      });
+      await login(credentials);
+      onClose();
+      navigate('/events', { replace: true });
+    } catch (err) {
+      setError(err.message || 'Could not create account.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleDemoLogin = async () => {
     setError('');
     setDemoLoading(true);
@@ -63,6 +116,8 @@ export default function SignInModal({ isOpen, onClose }) {
       setDemoLoading(false);
     }
   };
+
+  const isRegister = mode === 'register';
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm sm:p-6">
@@ -92,10 +147,12 @@ export default function SignInModal({ isOpen, onClose }) {
           id="signin-modal-title"
           className="mt-4 text-2xl font-bold text-slate-900"
         >
-          Sign in to Evently
+          {isRegister ? 'Create your account' : 'Sign in to Evently'}
         </h2>
         <p className="mt-1 text-sm text-slate-500">
-          Enter your credentials or launch an instant demo session.
+          {isRegister
+            ? 'Sign up in seconds to start booking tickets.'
+            : 'Enter your credentials or launch an instant demo session.'}
         </p>
 
         {error && (
@@ -107,69 +164,156 @@ export default function SignInModal({ isOpen, onClose }) {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
-          <div>
-            <label
-              htmlFor="modal-login-email"
-              className="block text-sm font-medium text-slate-700"
+        {isRegister ? (
+          <>
+            <form
+              onSubmit={handleRegisterSubmit}
+              className="mt-5 space-y-4"
+              noValidate
             >
-              Email
-            </label>
-            <input
-              id="modal-login-email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              required
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-            />
-          </div>
+              <div>
+                <label
+                  htmlFor="modal-register-name"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  Name
+                </label>
+                <input
+                  id="modal-register-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Alice Smith"
+                  required
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
 
-          <div>
-            <label
-              htmlFor="modal-login-password"
-              className="block text-sm font-medium text-slate-700"
+              <div>
+                <label
+                  htmlFor="modal-register-email"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  Email
+                </label>
+                <input
+                  id="modal-register-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="alice@example.com"
+                  required
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="modal-register-password"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  Password
+                </label>
+                <PasswordInput
+                  id="modal-register-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 8 characters"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-60"
+              >
+                {submitting ? 'Creating account...' : 'Create account'}
+              </button>
+            </form>
+
+            <p className="mt-5 text-center text-sm text-slate-600">
+              Already have an account?{' '}
+              <button
+                type="button"
+                onClick={() => switchMode('signin')}
+                className="font-semibold text-[#4F46E5] hover:text-[#4338CA]"
+              >
+                Sign in
+              </button>
+            </p>
+          </>
+        ) : (
+          <>
+            <form
+              onSubmit={handleSignInSubmit}
+              className="mt-5 space-y-4"
+              noValidate
             >
-              Password
-            </label>
-            <PasswordInput
-              id="modal-login-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
+              <div>
+                <label
+                  htmlFor="modal-login-email"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  Email
+                </label>
+                <input
+                  id="modal-login-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  required
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                />
+              </div>
 
-          <button
-            type="submit"
-            disabled={submitting || demoLoading}
-            className="w-full rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-60"
-          >
-            {submitting ? 'Signing in...' : 'Sign In'}
-          </button>
-        </form>
+              <div>
+                <label
+                  htmlFor="modal-login-password"
+                  className="block text-sm font-medium text-slate-700"
+                >
+                  Password
+                </label>
+                <PasswordInput
+                  id="modal-login-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
 
-        <button
-          type="button"
-          disabled={submitting || demoLoading}
-          onClick={handleDemoLogin}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-[#EEF0FF] px-4 py-2.5 text-sm font-semibold text-[#4F46E5] transition hover:bg-indigo-100 disabled:opacity-60"
-        >
-          <Sparkles className="h-4 w-4" />
-          <span>{demoLoading ? 'Signing in...' : 'Instant Demo Login'}</span>
-        </button>
+              <button
+                type="submit"
+                disabled={submitting || demoLoading}
+                className="w-full rounded-xl bg-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:opacity-60"
+              >
+                {submitting ? 'Signing in...' : 'Sign In'}
+              </button>
+            </form>
 
-        <p className="mt-5 text-center text-sm text-slate-600">
-          New to Evently?{' '}
-          <Link
-            to="/register"
-            onClick={onClose}
-            className="font-semibold text-[#4F46E5] hover:text-[#4338CA]"
-          >
-            Create an account
-          </Link>
-        </p>
+            <button
+              type="button"
+              disabled={submitting || demoLoading}
+              onClick={handleDemoLogin}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-[#EEF0FF] px-4 py-2.5 text-sm font-semibold text-[#4F46E5] transition hover:bg-indigo-100 disabled:opacity-60"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>{demoLoading ? 'Signing in...' : 'Instant Demo Login'}</span>
+            </button>
+
+            <p className="mt-5 text-center text-sm text-slate-600">
+              New to Evently?{' '}
+              <button
+                type="button"
+                onClick={() => switchMode('register')}
+                className="font-semibold text-[#4F46E5] hover:text-[#4338CA]"
+              >
+                Create an account
+              </button>
+            </p>
+          </>
+        )}
       </div>
     </div>,
     document.body
