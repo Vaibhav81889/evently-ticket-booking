@@ -32,6 +32,26 @@ export function AuthProvider({ children }) {
     return registerRequest(payload);
   };
 
+  const loginAsDemo = async () => {
+    const demoCredentials = {
+      email: 'demo@evently.com',
+      password: 'DemoUser123!',
+    };
+    try {
+      return await login(demoCredentials);
+    } catch {
+      try {
+        await register({
+          name: 'Demo User',
+          ...demoCredentials,
+        });
+      } catch {
+        // Ignore 409 if demo account was already created
+      }
+      return login(demoCredentials);
+    }
+  };
+
   const logout = () => {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
@@ -47,6 +67,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: Boolean(token && user),
         login,
         register,
+        loginAsDemo,
         logout,
       }}
     >

@@ -1,15 +1,27 @@
+import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, ChevronDown, LogOut, Ticket } from 'lucide-react';
+import { Bell, ChevronDown, LogOut, Sparkles, Ticket } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
-  const { user, logout } = useAuth();
+  const { user, logout, loginAsDemo } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const [demoLoading, setDemoLoading] = useState(false);
 
   const handleLogout = () => {
     logout();
     navigate('/login');
+  };
+
+  const handleDemoLogin = async () => {
+    setDemoLoading(true);
+    try {
+      await loginAsDemo();
+      navigate('/events');
+    } finally {
+      setDemoLoading(false);
+    }
   };
 
   const navLinkClass = (path) => {
@@ -24,31 +36,40 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link
-          to="/events"
-          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4F46E5] text-white shadow-sm">
-            <Ticket className="h-4 w-4" />
-          </span>
-          <span>Evently</span>
-        </Link>
+        <div className="flex items-center gap-6">
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4F46E5] text-white shadow-sm">
+              <Ticket className="h-4 w-4" />
+            </span>
+            <span>Evently</span>
+          </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
-          <Link to="/events" className={navLinkClass('/events')}>
-            Discover
-          </Link>
-          <Link to="/bookings" className={navLinkClass('/bookings')}>
-            My Bookings
-          </Link>
-          {user?.role === 'admin' && (
-            <Link to="/admin" className={navLinkClass('/admin')}>
-              Admin
+          <nav className="flex items-center gap-1 sm:gap-2">
+            <Link to="/" className={navLinkClass('/')}>
+              Explore
             </Link>
-          )}
-        </nav>
+            {user && (
+              <>
+                <Link to="/events" className={navLinkClass('/events')}>
+                  Discover
+                </Link>
+                <Link to="/bookings" className={navLinkClass('/bookings')}>
+                  My Bookings
+                </Link>
+                {user.role === 'admin' && (
+                  <Link to="/admin" className={navLinkClass('/admin')}>
+                    Admin
+                  </Link>
+                )}
+              </>
+            )}
+          </nav>
+        </div>
 
-        {user && (
+        {user ? (
           <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               type="button"
@@ -78,6 +99,30 @@ export default function Navbar() {
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Log out</span>
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              to="/login"
+              className="rounded-xl border border-slate-200 px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            >
+              Sign In
+            </Link>
+            <Link
+              to="/register"
+              className="hidden rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition hover:text-slate-900 sm:inline-block"
+            >
+              Register
+            </Link>
+            <button
+              type="button"
+              disabled={demoLoading}
+              onClick={handleDemoLogin}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#4F46E5] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4338CA] disabled:opacity-60"
+            >
+              <Sparkles className="h-4 w-4" />
+              {demoLoading ? 'Signing in...' : 'Demo Login'}
             </button>
           </div>
         )}

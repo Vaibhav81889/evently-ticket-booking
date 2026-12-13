@@ -114,6 +114,29 @@ export default function LoginPage() {
             </button>
           </form>
 
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setEmail('demo@evently.com');
+                setPassword('DemoUser123!');
+              }}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              Fill Demo User
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setEmail('admin@evently.com');
+                setPassword('AdminPass123!');
+              }}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              Fill Admin
+            </button>
+          </div>
+
           <p className="mt-6 text-center text-sm text-slate-600">
             New to Evently?{' '}
             <Link
