@@ -59,7 +59,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="event-form-title"
-        className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#131126] p-6 text-white shadow-2xl"
+        className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#16181D] p-6 text-white shadow-2xl"
       >
         <div className="flex items-center justify-between">
           <h2 id="event-form-title" className="text-xl font-bold text-white">
@@ -99,7 +99,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 required
                 value={form.event_code}
                 onChange={handleChange('event_code')}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
               />
             </div>
 
@@ -117,7 +117,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 value={form.category}
                 onChange={handleChange('category')}
                 placeholder="concert, conference..."
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#7C3AED] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#F59E0B] focus:outline-none"
               />
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
               required
               value={form.name}
               onChange={handleChange('name')}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
             />
           </div>
 
@@ -152,7 +152,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
               required
               value={form.venue}
               onChange={handleChange('venue')}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
             />
           </div>
 
@@ -170,7 +170,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 required
                 value={form.date_time}
                 onChange={handleChange('date_time')}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
               />
             </div>
 
@@ -189,7 +189,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 required
                 value={form.ticket_price}
                 onChange={handleChange('ticket_price')}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
               />
             </div>
 
@@ -208,7 +208,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
                 required
                 value={form.seats_available}
                 onChange={handleChange('seats_available')}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#7C3AED] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
               />
             </div>
           </div>
@@ -226,7 +226,7 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
               value={form.image_url}
               onChange={handleChange('image_url')}
               placeholder="https://..."
-              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#7C3AED] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#F59E0B] focus:outline-none"
             />
           </div>
 
@@ -234,14 +234,14 @@ export default function EventFormModal({ initialEvent, onClose, onSave }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10"
+              className="rounded-full border border-white/10 bg-[#1F222A] px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-[#272B35]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full bg-[#7C3AED] px-5 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9] disabled:opacity-50"
+              className="rounded-full bg-[#F59E0B] px-5 py-2 text-sm font-bold text-[#0E0F12] hover:bg-[#D97706] disabled:opacity-50"
             >
               {submitting ? 'Saving...' : 'Save Event'}
             </button>

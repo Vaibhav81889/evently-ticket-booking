@@ -20,7 +20,7 @@ export default function PasswordInput({
         onChange={onChange}
         placeholder={placeholder}
         required={required}
-        className={`w-full rounded-xl border border-white/10 bg-[#1B1834] px-3.5 py-2.5 pr-10 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30 ${className}`}
+        className={`w-full rounded-xl border border-white/10 bg-[#1F222A] px-3.5 py-2.5 pr-10 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-amber-500/25 ${className}`}
       />
       <button
         type="button"

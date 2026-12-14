@@ -120,12 +120,12 @@ export default function SignInModal({
   const isRegister = mode === 'register';
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm sm:p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/75 p-4 backdrop-blur-sm sm:p-6">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="signin-modal-title"
-        className="relative my-auto w-full max-w-md rounded-2xl border border-white/10 bg-[#131126] p-6 text-white shadow-2xl sm:p-8"
+        className="relative my-auto w-full max-w-md rounded-2xl border border-white/10 bg-[#16181D] p-6 text-white shadow-2xl sm:p-8"
       >
         <button
           type="button"
@@ -137,7 +137,7 @@ export default function SignInModal({
         </button>
 
         <div className="flex items-center gap-2.5 text-lg font-bold text-white">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C3AED] text-white shadow-lg shadow-[#7C3AED]/30">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F59E0B] text-[#0E0F12]">
             <Ticket className="h-4 w-4" />
           </span>
           <span>Evently</span>
@@ -185,7 +185,7 @@ export default function SignInModal({
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alice Smith"
                   required
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-amber-500/25"
                 />
               </div>
 
@@ -203,7 +203,7 @@ export default function SignInModal({
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="alice@example.com"
                   required
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-amber-500/25"
                 />
               </div>
 
@@ -226,7 +226,7 @@ export default function SignInModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-full bg-[#7C3AED] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#6D28D9] disabled:opacity-60"
+                className="w-full rounded-full bg-[#F59E0B] px-4 py-2.5 text-sm font-bold text-[#0E0F12] transition hover:bg-[#D97706] disabled:opacity-60"
               >
                 {submitting ? 'Creating account...' : 'Create account'}
               </button>
@@ -237,7 +237,7 @@ export default function SignInModal({
               <button
                 type="button"
                 onClick={() => switchMode('signin')}
-                className="font-semibold text-[#A78BFA] hover:text-white"
+                className="font-semibold text-amber-400 hover:text-amber-300"
               >
                 Sign in
               </button>
@@ -264,7 +264,7 @@ export default function SignInModal({
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-amber-500/25"
                 />
               </div>
 
@@ -286,7 +286,7 @@ export default function SignInModal({
               <button
                 type="submit"
                 disabled={submitting || demoLoading}
-                className="w-full rounded-full bg-[#7C3AED] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#6D28D9] disabled:opacity-60"
+                className="w-full rounded-full bg-[#F59E0B] px-4 py-2.5 text-sm font-bold text-[#0E0F12] transition hover:bg-[#D97706] disabled:opacity-60"
               >
                 {submitting ? 'Signing in...' : 'Sign In'}
               </button>
@@ -296,7 +296,7 @@ export default function SignInModal({
               type="button"
               disabled={submitting || demoLoading}
               onClick={handleDemoLogin}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-[#A78BFA] transition hover:bg-white/10 disabled:opacity-60"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-[#1F222A] px-4 py-2.5 text-sm font-semibold text-amber-400 transition hover:bg-[#272B35] disabled:opacity-60"
             >
               <Sparkles className="h-4 w-4" />
               <span>{demoLoading ? 'Signing in...' : 'Instant Demo Login'}</span>
@@ -307,7 +307,7 @@ export default function SignInModal({
               <button
                 type="button"
                 onClick={() => switchMode('register')}
-                className="font-semibold text-[#A78BFA] hover:text-white"
+                className="font-semibold text-amber-400 hover:text-amber-300"
               >
                 Create an account
               </button>

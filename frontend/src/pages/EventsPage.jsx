@@ -219,26 +219,25 @@ export default function EventsPage() {
     displayedEvents.length >= 3 ? displayedEvents.slice(0, 3) : [];
 
   return (
-    <div className="min-h-screen bg-[#0B0914] text-white">
+    <div className="min-h-screen bg-[#0E0F12] text-white">
       <Navbar />
 
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
-        <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-r from-[#17152B] via-[#241B56] to-[#17152B] p-6 text-white shadow-xl sm:p-8">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#7C3AED]/25 blur-3xl" />
+        <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#16181D] p-6 text-white shadow-xl sm:p-8">
           <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="inline-block rounded-full bg-[#7C3AED]/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#A78BFA]">
+              <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-400">
                 WELCOME BACK 👋
               </span>
               <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
                 Ready for your next experience, {firstName}?
               </h1>
-              <p className="mt-1.5 text-sm text-slate-300">
+              <p className="mt-1.5 text-sm text-slate-400">
                 Discover concerts, sports, conferences and events happening around you.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-sm sm:self-auto">
-              <MapPin className="h-3.5 w-3.5 text-[#A78BFA]" />
+            <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-white/10 bg-[#1F222A] px-3.5 py-1.5 text-xs font-medium text-slate-200 sm:self-auto">
+              <MapPin className="h-3.5 w-3.5 text-amber-400" />
               Discover events near your location
             </span>
           </div>
@@ -248,7 +247,7 @@ export default function EventsPage() {
           <button
             type="button"
             onClick={() => navigate('/bookings')}
-            className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#131126] p-5 text-left transition hover:border-[#7C3AED]/50"
+            className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#16181D] p-5 text-left transition hover:border-amber-500/40"
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -258,7 +257,7 @@ export default function EventsPage() {
                 {padTwo(bookings.length)}
               </p>
             </div>
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7C3AED]/20 text-[#A78BFA]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
               <Ticket className="h-5 w-5" />
             </span>
           </button>
@@ -268,8 +267,8 @@ export default function EventsPage() {
             onClick={() => setOnlyFavorites((prev) => !prev)}
             className={`flex items-center justify-between rounded-2xl border p-5 text-left transition ${
               onlyFavorites
-                ? 'border-[#7C3AED] bg-[#7C3AED]/15'
-                : 'border-white/10 bg-[#131126] hover:border-[#7C3AED]/50'
+                ? 'border-[#F59E0B] bg-amber-500/15'
+                : 'border-white/10 bg-[#16181D] hover:border-amber-500/40'
             }`}
           >
             <div>
@@ -288,7 +287,7 @@ export default function EventsPage() {
           <button
             type="button"
             onClick={() => navigate('/bookings')}
-            className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#131126] p-5 text-left transition hover:border-[#7C3AED]/50"
+            className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#16181D] p-5 text-left transition hover:border-amber-500/40"
           >
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -314,8 +313,8 @@ export default function EventsPage() {
                 onClick={() => handleCategoryTab(tab.key)}
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                   isActive
-                    ? 'bg-[#5145F5] text-white shadow-lg shadow-[#5145F5]/30'
-                    : 'border border-white/10 bg-[#131126] text-slate-300 hover:bg-white/10 hover:text-white'
+                    ? 'bg-[#F59E0B] text-[#0E0F12] shadow-sm'
+                    : 'border border-white/10 bg-[#16181D] text-slate-300 hover:bg-[#1F222A] hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -324,7 +323,7 @@ export default function EventsPage() {
           })}
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-[#131126] p-5 shadow-xl">
+        <section className="rounded-2xl border border-white/10 bg-[#16181D] p-5 shadow-xl">
           <form onSubmit={handleSearch} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
@@ -340,7 +339,7 @@ export default function EventsPage() {
                   value={filters.name}
                   onChange={handleFilterChange('name')}
                   placeholder="Search by name..."
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#5145F5] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none"
                 />
               </div>
 
@@ -357,7 +356,7 @@ export default function EventsPage() {
                   value={filters.venue}
                   onChange={handleFilterChange('venue')}
                   placeholder="Search by venue or city..."
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#5145F5] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none"
                 />
               </div>
 
@@ -372,7 +371,7 @@ export default function EventsPage() {
                   id="filter-category"
                   value={filters.category}
                   onChange={handleFilterChange('category')}
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#5145F5] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
                 >
                   <option value="">All Categories</option>
                   <option value="concert">Concert</option>
@@ -398,7 +397,7 @@ export default function EventsPage() {
                     value={filters.min_price}
                     onChange={handleFilterChange('min_price')}
                     placeholder="0"
-                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#5145F5] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -416,7 +415,7 @@ export default function EventsPage() {
                     value={filters.max_price}
                     onChange={handleFilterChange('max_price')}
                     placeholder="5000"
-                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#5145F5] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
               </div>
@@ -436,7 +435,7 @@ export default function EventsPage() {
                     type="datetime-local"
                     value={filters.date_from}
                     onChange={handleFilterChange('date_from')}
-                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#5145F5] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -451,24 +450,24 @@ export default function EventsPage() {
                     type="datetime-local"
                     value={filters.date_to}
                     onChange={handleFilterChange('date_to')}
-                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3 py-2 text-sm text-white focus:border-[#5145F5] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3 py-2 text-sm text-white focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
-                <label className="flex items-center gap-2 self-end rounded-xl border border-white/10 bg-[#1B1834] px-3.5 py-2.5 text-xs font-medium text-slate-200">
+                <label className="flex items-center gap-2 self-end rounded-xl border border-white/10 bg-[#1F222A] px-3.5 py-2.5 text-xs font-medium text-slate-200">
                   <input
                     type="checkbox"
                     checked={onlyAvailable}
                     onChange={(e) => setOnlyAvailable(e.target.checked)}
-                    className="accent-[#7C3AED]"
+                    className="accent-[#F59E0B]"
                   />
                   Available seats only
                 </label>
-                <label className="flex items-center gap-2 self-end rounded-xl border border-white/10 bg-[#1B1834] px-3.5 py-2.5 text-xs font-medium text-slate-200">
+                <label className="flex items-center gap-2 self-end rounded-xl border border-white/10 bg-[#1F222A] px-3.5 py-2.5 text-xs font-medium text-slate-200">
                   <input
                     type="checkbox"
                     checked={freeOnly}
                     onChange={(e) => setFreeOnly(e.target.checked)}
-                    className="accent-[#7C3AED]"
+                    className="accent-[#F59E0B]"
                   />
                   Free events only
                 </label>
@@ -479,7 +478,7 @@ export default function EventsPage() {
               <button
                 type="button"
                 onClick={() => setShowAdvanced((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A78BFA] hover:text-white"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 <span>Advanced Filters</span>
@@ -494,13 +493,13 @@ export default function EventsPage() {
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-white/10"
+                  className="rounded-full border border-white/10 bg-[#1F222A] px-4 py-2 text-sm font-medium text-slate-200 hover:bg-[#272B35]"
                 >
                   Clear
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#5145F5] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#4338CA]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-5 py-2 text-sm font-bold text-[#0E0F12] transition hover:bg-[#D97706]"
                 >
                   <Search className="h-4 w-4" />
                   Search Events
@@ -535,7 +534,7 @@ export default function EventsPage() {
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className="text-xs font-semibold text-[#A78BFA] hover:text-white"
+                className="text-xs font-semibold text-amber-400 hover:text-amber-300"
               >
                 View all →
               </button>
@@ -568,7 +567,7 @@ export default function EventsPage() {
                 aria-label="Sort events"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="rounded-full border border-white/10 bg-[#131126] px-4 py-2 text-xs font-semibold text-white focus:border-[#7C3AED] focus:outline-none"
+                className="rounded-full border border-white/10 bg-[#16181D] px-4 py-2 text-xs font-semibold text-white focus:border-[#F59E0B] focus:outline-none"
               >
                 <option value="recommended">Sort: Recommended</option>
                 <option value="price_asc">Price: Low to High</option>
@@ -576,13 +575,13 @@ export default function EventsPage() {
                 <option value="date_asc">Date: Soonest</option>
               </select>
 
-              <div className="inline-flex rounded-full border border-white/10 bg-[#131126] p-1">
+              <div className="inline-flex rounded-full border border-white/10 bg-[#16181D] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     viewMode === 'grid'
-                      ? 'bg-[#7C3AED] text-white'
+                      ? 'bg-[#F59E0B] text-[#0E0F12]'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -594,7 +593,7 @@ export default function EventsPage() {
                   onClick={() => setViewMode('map')}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     viewMode === 'map'
-                      ? 'bg-[#7C3AED] text-white'
+                      ? 'bg-[#F59E0B] text-[#0E0F12]'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -610,7 +609,7 @@ export default function EventsPage() {
               Loading upcoming events...
             </div>
           ) : displayedEvents.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/15 bg-[#131126] py-12 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-dashed border-white/15 bg-[#16181D] py-12 text-center text-sm text-slate-400">
               No upcoming events match your search.
             </div>
           ) : viewMode === 'map' ? (

@@ -17,15 +17,15 @@ export default function TicketCard({
 
   return (
     <article
-      className={`overflow-hidden rounded-2xl border bg-[#131126] p-5 text-white transition ${
+      className={`overflow-hidden rounded-2xl border bg-[#16181D] p-5 text-white transition ${
         selected
-          ? 'border-[#7C3AED] ring-2 ring-[#7C3AED]/30'
+          ? 'border-[#F59E0B] ring-2 ring-amber-500/25'
           : 'border-white/10 hover:border-white/20'
       }`}
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-start gap-4">
-          <div className="hidden h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#1B1834] sm:block">
+          <div className="hidden h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#1F222A] sm:block">
             <img
               src={getEventImage(booking.event)}
               alt={booking.event.name}
@@ -40,14 +40,14 @@ export default function TicketCard({
 
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-[#1B1834] px-2 py-0.5 font-mono text-xs font-medium text-[#A78BFA]">
+              <span className="rounded-md bg-[#1F222A] px-2 py-0.5 font-mono text-xs font-medium text-amber-400">
                 {booking.event.event_code}
               </span>
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
                   isConfirmed
                     ? 'bg-[#10B981]/15 text-[#10B981]'
-                    : 'bg-rose-500/15 text-rose-300'
+                    : 'bg-[#EF4444]/15 text-[#EF4444]'
                 }`}
               >
                 {booking.status}
@@ -60,11 +60,11 @@ export default function TicketCard({
 
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-[#A78BFA]" />
+                <MapPin className="h-3.5 w-3.5 text-amber-400" />
                 {booking.event.venue}
               </span>
               <span className="inline-flex items-center gap-1">
-                <CalendarDays className="h-3.5 w-3.5 text-[#A78BFA]" />
+                <CalendarDays className="h-3.5 w-3.5 text-amber-400" />
                 {formatEventDate(booking.event.date_time)}
               </span>
             </div>
@@ -78,7 +78,7 @@ export default function TicketCard({
         <div className="flex flex-row items-center justify-between gap-3 border-t border-dashed border-white/10 pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
           <div className="text-left sm:text-right">
             <p className="inline-flex items-center gap-1 text-xs font-medium text-slate-300">
-              <Ticket className="h-3.5 w-3.5 text-[#A78BFA]" />
+              <Ticket className="h-3.5 w-3.5 text-amber-400" />
               {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
             </p>
             <p className="text-lg font-bold text-white">
@@ -91,7 +91,7 @@ export default function TicketCard({
               <button
                 type="button"
                 onClick={() => onSelect(booking)}
-                className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
+                className="rounded-full border border-white/10 bg-[#1F222A] px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-[#272B35]"
               >
                 View Ticket
               </button>
@@ -102,7 +102,7 @@ export default function TicketCard({
                 type="button"
                 disabled={downloadingPdf}
                 onClick={() => onDownloadPdf(booking)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#6D28D9] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] px-3.5 py-1.5 text-xs font-bold text-[#0E0F12] transition hover:bg-[#D97706] disabled:opacity-50"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>{downloadingPdf ? 'Generating PDF...' : 'Download PDF'}</span>
@@ -114,7 +114,7 @@ export default function TicketCard({
                 type="button"
                 disabled={cancelling}
                 onClick={() => onCancel(booking.id)}
-                className="rounded-full border border-rose-500/30 bg-rose-500/10 px-3.5 py-1.5 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+                className="rounded-full border border-[#EF4444]/30 bg-[#EF4444]/10 px-3.5 py-1.5 text-xs font-semibold text-[#EF4444] transition hover:bg-[#EF4444]/20 disabled:opacity-50"
               >
                 {cancelling ? 'Cancelling...' : 'Cancel Booking'}
               </button>

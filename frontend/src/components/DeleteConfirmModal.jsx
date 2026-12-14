@@ -7,7 +7,7 @@ export default function DeleteConfirmModal({ event, onCancel, onConfirm, deletin
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-modal-title"
-        className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#131126] p-6 text-white shadow-2xl"
+        className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#16181D] p-6 text-white shadow-2xl"
       >
         <h2 id="delete-modal-title" className="text-lg font-bold text-white">
           Delete Event
@@ -21,7 +21,7 @@ export default function DeleteConfirmModal({ event, onCancel, onConfirm, deletin
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-white/10"
+            className="rounded-full border border-white/10 bg-[#1F222A] px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-[#272B35]"
           >
             Cancel
           </button>
@@ -29,7 +29,7 @@ export default function DeleteConfirmModal({ event, onCancel, onConfirm, deletin
             type="button"
             disabled={deleting}
             onClick={onConfirm}
-            className="rounded-full bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+            className="rounded-full bg-[#EF4444] px-4 py-2 text-sm font-semibold text-white hover:bg-red-600 disabled:opacity-50"
           >
             {deleting ? 'Deleting...' : 'Confirm Delete'}
           </button>

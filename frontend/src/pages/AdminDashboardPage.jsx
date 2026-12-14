@@ -33,10 +33,10 @@ const SIDEBAR_ITEMS = [
 ];
 
 const CATEGORY_COLORS = {
-  concert: '#7C3AED',
+  concert: '#F59E0B',
   conference: '#0EA5E9',
   sports: '#10B981',
-  theatre: '#F59E0B',
+  theatre: '#FB7185',
   others: '#94A3B8',
 };
 
@@ -244,12 +244,12 @@ export default function AdminDashboardPage() {
   let cumulativeOffset = 0;
 
   return (
-    <div className="min-h-screen bg-[#0B0914] text-white">
+    <div className="min-h-screen bg-[#0E0F12] text-white">
       <Navbar />
 
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
         <aside className="w-full shrink-0 lg:w-60">
-          <nav className="flex gap-1.5 overflow-x-auto rounded-2xl border border-white/10 bg-[#0F0D1D] p-2.5 shadow-sm lg:flex-col">
+          <nav className="flex gap-1.5 overflow-x-auto rounded-2xl border border-white/10 bg-[#16181D] p-2.5 shadow-sm lg:flex-col">
             {SIDEBAR_ITEMS.map(({ id, label, Icon }) => {
               const isActive = activeNav === id;
               return (
@@ -259,8 +259,8 @@ export default function AdminDashboardPage() {
                   onClick={() => handleSidebarClick(id)}
                   className={`flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition ${
                     isActive
-                      ? 'bg-[#7C3AED] font-semibold text-white shadow-sm'
-                      : 'font-medium text-slate-300 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#F59E0B] font-bold text-[#0E0F12] shadow-sm'
+                      : 'font-medium text-slate-300 hover:bg-[#1F222A] hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -288,7 +288,7 @@ export default function AdminDashboardPage() {
                 setEditingEvent(null);
                 setFormModalOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#7C3AED] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#7C3AED]/30 transition hover:bg-[#6D28D9]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#F59E0B] px-5 py-2.5 text-sm font-bold text-[#0E0F12] transition hover:bg-[#D97706]"
             >
               <Plus className="h-4 w-4" />
               + Add Event
@@ -305,18 +305,18 @@ export default function AdminDashboardPage() {
           )}
 
           {loading ? (
-            <div className="rounded-2xl border border-white/10 bg-[#131126] py-12 text-center text-sm text-slate-400">
+            <div className="rounded-2xl border border-white/10 bg-[#16181D] py-12 text-center text-sm text-slate-400">
               Loading admin console...
             </div>
           ) : (
             <>
               <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <div className="rounded-2xl border border-white/10 bg-[#131126] p-5">
+                <div className="rounded-2xl border border-white/10 bg-[#16181D] p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                       Total Events
                     </span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C3AED]/20 text-[#A78BFA]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
                       <CalendarDays className="h-4 w-4" />
                     </span>
                   </div>
@@ -328,7 +328,7 @@ export default function AdminDashboardPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#131126] p-5">
+                <div className="rounded-2xl border border-white/10 bg-[#16181D] p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                       Total Bookings
@@ -345,7 +345,7 @@ export default function AdminDashboardPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#131126] p-5">
+                <div className="rounded-2xl border border-white/10 bg-[#16181D] p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                       Total Revenue
@@ -362,7 +362,7 @@ export default function AdminDashboardPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#131126] p-5">
+                <div className="rounded-2xl border border-white/10 bg-[#16181D] p-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                       Active Users
@@ -381,7 +381,7 @@ export default function AdminDashboardPage() {
               </section>
 
               <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                <div className="rounded-2xl border border-white/10 bg-[#131126] p-5 lg:col-span-2">
+                <div className="rounded-2xl border border-white/10 bg-[#16181D] p-5 lg:col-span-2">
                   <div className="mb-4 flex items-center justify-between">
                     <div>
                       <h2 className="text-base font-bold text-white">
@@ -391,9 +391,9 @@ export default function AdminDashboardPage() {
                         Monthly ticket reservation trend (Jul – Dec)
                       </p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-[#1B1834] px-3 py-1.5 text-xs">
+                    <div className="rounded-xl border border-white/10 bg-[#1F222A] px-3 py-1.5 text-xs">
                       <span className="text-slate-400">Dec: </span>
-                      <span className="font-bold text-[#A78BFA]">
+                      <span className="font-bold text-amber-400">
                         {latestCount} bookings
                       </span>
                     </div>
@@ -406,9 +406,9 @@ export default function AdminDashboardPage() {
                     aria-label="Bookings Over Time chart"
                   >
                     <defs>
-                      <linearGradient id="purpleArea" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#7C3AED" stopOpacity="0.35" />
-                        <stop offset="100%" stopColor="#7C3AED" stopOpacity="0.0" />
+                      <linearGradient id="amberArea" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.32" />
+                        <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.0" />
                       </linearGradient>
                     </defs>
                     {[0.25, 0.5, 0.75].map((ratio) => {
@@ -425,11 +425,11 @@ export default function AdminDashboardPage() {
                         />
                       );
                     })}
-                    <path d={areaPath} fill="url(#purpleArea)" />
+                    <path d={areaPath} fill="url(#amberArea)" />
                     <path
                       d={linePath}
                       fill="none"
-                      stroke="#7C3AED"
+                      stroke="#F59E0B"
                       strokeWidth="3"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -438,8 +438,8 @@ export default function AdminDashboardPage() {
                       cx={lastPoint.x}
                       cy={lastPoint.y}
                       r="5"
-                      fill="#7C3AED"
-                      stroke="#131126"
+                      fill="#F59E0B"
+                      stroke="#16181D"
                       strokeWidth="2.5"
                     />
                     {coords.map((c) => (
@@ -456,7 +456,7 @@ export default function AdminDashboardPage() {
                   </svg>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#131126] p-5 lg:col-span-1">
+                <div className="rounded-2xl border border-white/10 bg-[#16181D] p-5 lg:col-span-1">
                   <h2 className="text-base font-bold text-white">
                     Event Categories
                   </h2>
@@ -533,7 +533,7 @@ export default function AdminDashboardPage() {
               {(activeNav === 'users' ||
                 activeNav === 'analytics' ||
                 activeNav === 'settings') && (
-                <section className="rounded-2xl border border-white/10 bg-[#131126] p-5">
+                <section className="rounded-2xl border border-white/10 bg-[#16181D] p-5">
                   <h2 className="text-base font-bold capitalize text-white">
                     {activeNav} Summary
                   </h2>
@@ -554,7 +554,7 @@ export default function AdminDashboardPage() {
 
               <section
                 ref={eventsSectionRef}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-[#131126]"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-[#16181D]"
               >
                 <div className="border-b border-white/10 px-5 py-4">
                   <h2 className="text-base font-bold text-white">
@@ -563,7 +563,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-[#1B1834] text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    <thead className="bg-[#1F222A] text-xs font-semibold uppercase tracking-wide text-slate-400">
                       <tr>
                         <th className="px-5 py-3">Code</th>
                         <th className="px-5 py-3">Event</th>
@@ -576,7 +576,7 @@ export default function AdminDashboardPage() {
                     <tbody className="divide-y divide-white/10">
                       {events.map((event) => (
                         <tr key={event.id} className="hover:bg-white/5">
-                          <td className="px-5 py-3.5 font-mono text-xs font-medium text-[#A78BFA]">
+                          <td className="px-5 py-3.5 font-mono text-xs font-medium text-amber-400">
                             {event.event_code}
                           </td>
                           <td className="px-5 py-3.5">
@@ -605,7 +605,7 @@ export default function AdminDashboardPage() {
                                     seatsEventId === event.id ? null : event.id
                                   )
                                 }
-                                className="rounded-full border border-[#7C3AED]/40 bg-[#7C3AED]/10 px-3 py-1 text-xs font-semibold text-[#A78BFA] hover:bg-[#7C3AED]/20"
+                                className="rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-400 hover:bg-amber-500/25"
                               >
                                 + Seats
                               </button>
@@ -615,14 +615,14 @@ export default function AdminDashboardPage() {
                                   setEditingEvent(event);
                                   setFormModalOpen(true);
                                 }}
-                                className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-white/10"
+                                className="rounded-full border border-white/10 bg-[#1F222A] px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-[#272B35]"
                               >
                                 Edit
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setDeletingEvent(event)}
-                                className="rounded-full border border-rose-500/30 bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
+                                className="rounded-full border border-[#EF4444]/30 bg-[#EF4444]/10 px-3 py-1 text-xs font-semibold text-[#EF4444] hover:bg-[#EF4444]/20"
                               >
                                 Delete
                               </button>
@@ -648,11 +648,11 @@ export default function AdminDashboardPage() {
                                   onChange={(e) =>
                                     setAdditionalSeats(e.target.value)
                                   }
-                                  className="w-20 rounded-lg border border-white/10 bg-[#1B1834] px-2 py-1 text-xs text-white"
+                                  className="w-20 rounded-lg border border-white/10 bg-[#1F222A] px-2 py-1 text-xs text-white"
                                 />
                                 <button
                                   type="submit"
-                                  className="rounded-full bg-[#7C3AED] px-3 py-1 text-xs font-semibold text-white hover:bg-[#6D28D9]"
+                                  className="rounded-full bg-[#F59E0B] px-3 py-1 text-xs font-bold text-[#0E0F12] hover:bg-[#D97706]"
                                 >
                                   Add Seats
                                 </button>
@@ -668,7 +668,7 @@ export default function AdminDashboardPage() {
 
               <section
                 ref={bookingsSectionRef}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-[#131126]"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-[#16181D]"
               >
                 <div className="flex flex-col justify-between gap-4 border-b border-white/10 px-5 py-4 sm:flex-row sm:items-center">
                   <h2 className="text-base font-bold text-white">
@@ -688,7 +688,7 @@ export default function AdminDashboardPage() {
                           event_id: e.target.value,
                         }))
                       }
-                      className="rounded-xl border border-white/10 bg-[#1B1834] px-3 py-1.5 text-xs font-medium text-white"
+                      className="rounded-xl border border-white/10 bg-[#1F222A] px-3 py-1.5 text-xs font-medium text-white"
                     >
                       <option value="">All Events</option>
                       {events.map((ev) => (
@@ -707,7 +707,7 @@ export default function AdminDashboardPage() {
                           status: e.target.value,
                         }))
                       }
-                      className="rounded-xl border border-white/10 bg-[#1B1834] px-3 py-1.5 text-xs font-medium text-white"
+                      className="rounded-xl border border-white/10 bg-[#1F222A] px-3 py-1.5 text-xs font-medium text-white"
                     >
                       <option value="">All Statuses</option>
                       <option value="confirmed">confirmed</option>
@@ -716,7 +716,7 @@ export default function AdminDashboardPage() {
 
                     <button
                       type="submit"
-                      className="rounded-full bg-[#7C3AED] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#6D28D9]"
+                      className="rounded-full bg-[#F59E0B] px-4 py-1.5 text-xs font-bold text-[#0E0F12] hover:bg-[#D97706]"
                     >
                       Apply Filters
                     </button>
@@ -725,7 +725,7 @@ export default function AdminDashboardPage() {
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-[#1B1834] text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    <thead className="bg-[#1F222A] text-xs font-semibold uppercase tracking-wide text-slate-400">
                       <tr>
                         <th className="px-5 py-3">User</th>
                         <th className="px-5 py-3">Event</th>
@@ -761,7 +761,7 @@ export default function AdminDashboardPage() {
                               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
                                 booking.status === 'confirmed'
                                   ? 'bg-[#10B981]/15 text-[#10B981]'
-                                  : 'bg-rose-500/15 text-rose-300'
+                                  : 'bg-[#EF4444]/15 text-[#EF4444]'
                               }`}
                             >
                               {booking.status}

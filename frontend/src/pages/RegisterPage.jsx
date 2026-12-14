@@ -47,25 +47,30 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="grid min-h-screen bg-[#0B0914] text-white lg:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-gradient-to-br from-[#131126] via-[#2E1065] to-[#7C3AED] p-12 text-white lg:flex">
+    <div className="grid min-h-screen bg-[#0E0F12] text-white lg:grid-cols-2">
+      <div className="hidden flex-col justify-between border-r border-white/10 bg-[#16181D] p-12 text-white lg:flex">
         <Link to="/" className="flex items-center gap-2.5 text-xl font-bold">
-          <Ticket className="h-6 w-6" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F59E0B] text-[#0E0F12]">
+            <Ticket className="h-5 w-5" />
+          </span>
           <span>Evently</span>
         </Link>
         <div className="max-w-md space-y-4">
+          <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-400">
+            Instant Registration
+          </span>
           <h1 className="text-4xl font-bold leading-tight">
             Your front-row pass starts here.
           </h1>
-          <p className="text-indigo-100">
+          <p className="text-slate-400">
             Create an Evently account to browse upcoming events and manage your bookings.
           </p>
         </div>
-        <p className="text-xs text-indigo-200">Evently Ticketing Platform</p>
+        <p className="text-xs text-slate-500">Evently Ticketing Platform</p>
       </div>
 
       <div className="flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#131126] p-8 shadow-2xl">
+        <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#16181D] p-8 shadow-2xl">
           <h2 className="text-2xl font-bold text-white">Create your account</h2>
           <p className="mt-1 text-sm text-slate-400">
             Sign up in seconds to start booking tickets.
@@ -93,7 +98,7 @@ export default function RegisterPage() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-amber-500/25"
                 placeholder="Alice Smith"
                 required
               />
@@ -111,7 +116,7 @@ export default function RegisterPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1B1834] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+                className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#1F222A] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-[#F59E0B] focus:outline-none focus:ring-2 focus:ring-amber-500/25"
                 placeholder="alice@example.com"
                 required
               />
@@ -136,7 +141,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-[#7C3AED] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#6D28D9] disabled:opacity-60"
+              className="w-full rounded-full bg-[#F59E0B] px-4 py-2.5 text-sm font-bold text-[#0E0F12] transition hover:bg-[#D97706] disabled:opacity-60"
             >
               {submitting ? 'Creating account...' : 'Create account'}
             </button>
@@ -146,7 +151,7 @@ export default function RegisterPage() {
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-semibold text-[#A78BFA] hover:text-white"
+              className="font-semibold text-amber-400 hover:text-amber-300"
             >
               Sign in
             </Link>

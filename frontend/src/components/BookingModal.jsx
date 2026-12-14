@@ -47,12 +47,12 @@ export default function BookingModal({ event, onClose, onBooked }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-modal-title"
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#131126] text-white shadow-2xl"
+        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#16181D] text-white shadow-2xl"
       >
         <div className="grid md:grid-cols-5">
-          <div className="flex flex-col justify-between bg-[#0B0914] p-6 md:col-span-2">
+          <div className="flex flex-col justify-between bg-[#0E0F12] p-6 md:col-span-2">
             <div>
-              <div className="relative flex aspect-video items-end overflow-hidden rounded-xl bg-[#1B1834] p-3">
+              <div className="relative flex aspect-video items-end overflow-hidden rounded-xl bg-[#1F222A] p-3">
                 <img
                   src={getEventImage(event)}
                   alt={event.name}
@@ -61,7 +61,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
                   }}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0914]/85 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E0F12]/85 via-transparent to-transparent" />
                 <span className="relative z-10 rounded-md bg-white/15 px-2 py-0.5 font-mono text-xs text-white backdrop-blur-sm">
                   {event.event_code}
                 </span>
@@ -73,7 +73,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
                   onClick={() => setActiveTab('about')}
                   className={
                     activeTab === 'about'
-                      ? 'text-[#A78BFA]'
+                      ? 'text-amber-400'
                       : 'text-slate-400 hover:text-white'
                   }
                 >
@@ -84,7 +84,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
                   onClick={() => setActiveTab('venue')}
                   className={
                     activeTab === 'venue'
-                      ? 'text-[#A78BFA]'
+                      ? 'text-amber-400'
                       : 'text-slate-400 hover:text-white'
                   }
                 >
@@ -98,14 +98,14 @@ export default function BookingModal({ event, onClose, onBooked }) {
                     Instant digital pass issued upon confirmation with guaranteed seat reservation.
                   </p>
                   <p className="flex items-center gap-1.5 text-slate-200">
-                    <CalendarDays className="h-3.5 w-3.5 text-[#A78BFA]" />
+                    <CalendarDays className="h-3.5 w-3.5 text-amber-400" />
                     <span>{formatEventDate(event.date_time)}</span>
                   </p>
                 </div>
               ) : (
                 <div className="mt-3 space-y-2 text-xs text-slate-300">
                   <p className="flex items-center gap-1.5 font-medium text-white">
-                    <MapPin className="h-3.5 w-3.5 text-[#A78BFA]" />
+                    <MapPin className="h-3.5 w-3.5 text-amber-400" />
                     <span>{event.venue}</span>
                   </p>
                   <p>Doors open 45 minutes prior to event start.</p>
@@ -130,7 +130,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
           <div className="p-6 md:col-span-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="inline-block rounded-full bg-[#7C3AED]/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#A78BFA]">
+                <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-400">
                   {event.category}
                 </span>
                 <h2
@@ -158,7 +158,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
               <span>{formatInr(unitPrice)} INR / ticket</span>
             </div>
 
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-[#1B1834] p-3.5">
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-[#1F222A] p-3.5">
               <div>
                 <label
                   htmlFor="booking-ticket-count"
@@ -177,7 +177,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
                   aria-label="Decrease tickets"
                   disabled={tickets <= 1 || submitting}
                   onClick={() => setTickets((prev) => Math.max(1, prev - 1))}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#131126] text-white hover:bg-white/10 disabled:opacity-40"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#16181D] text-white hover:bg-[#272B35] disabled:opacity-40"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
@@ -188,7 +188,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
                   max={event.seats_available}
                   value={tickets}
                   onChange={handleTicketInput}
-                  className="w-12 rounded-lg border border-white/10 bg-[#131126] py-1 text-center text-sm font-bold text-white"
+                  className="w-12 rounded-lg border border-white/10 bg-[#16181D] py-1 text-center text-sm font-bold text-white"
                 />
                 <button
                   type="button"
@@ -197,7 +197,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
                   onClick={() =>
                     setTickets((prev) => Math.min(event.seats_available, prev + 1))
                   }
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#131126] text-white hover:bg-white/10 disabled:opacity-40"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#16181D] text-white hover:bg-[#272B35] disabled:opacity-40"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -222,7 +222,7 @@ export default function BookingModal({ event, onClose, onBooked }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10"
+                className="flex-1 rounded-full border border-white/10 bg-[#1F222A] px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-[#272B35]"
               >
                 Cancel
               </button>
@@ -231,9 +231,9 @@ export default function BookingModal({ event, onClose, onBooked }) {
                 aria-label="Confirm Booking"
                 disabled={submitting || event.seats_available === 0}
                 onClick={handleConfirm}
-                className="flex-1 rounded-full bg-[#7C3AED] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#6D28D9] disabled:opacity-50"
+                className="flex-1 rounded-full bg-[#F59E0B] px-4 py-2.5 text-sm font-bold text-[#0E0F12] transition hover:bg-[#D97706] disabled:opacity-50"
               >
-                {submitting ? 'Booking...' : 'Get Tickets'}
+                {submitting ? 'Booking...' : 'Book Tickets'}
               </button>
             </div>
 

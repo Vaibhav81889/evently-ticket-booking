@@ -44,11 +44,11 @@ export async function downloadTicketPdf({ booking, event, user }) {
   doc.rect(0, 0, 210, 95, 'F');
 
   // Top dark header banner
-  doc.setFillColor(23, 21, 43); // #17152B
+  doc.setFillColor(17, 18, 21); // #111215
   doc.rect(0, 0, 210, 22, 'F');
 
-  // Left purple accent bar
-  doc.setFillColor(124, 58, 237); // #7C3AED
+  // Left warm amber accent bar
+  doc.setFillColor(245, 158, 11); // #F59E0B
   doc.rect(0, 0, 4, 95, 'F');
 
   // Brand title & status badge
@@ -57,13 +57,14 @@ export async function downloadTicketPdf({ booking, event, user }) {
   doc.setFontSize(15);
   doc.text('EVENTLY', 12, 14);
 
-  doc.setFillColor(124, 58, 237);
+  doc.setFillColor(245, 158, 11);
   doc.roundedRect(92, 6, 46, 9, 2, 2, 'F');
+  doc.setTextColor(14, 15, 18);
   doc.setFontSize(8);
   doc.text('CONFIRMED E-TICKET', 115, 12, { align: 'center' });
 
   // Main ticket stub (left)
-  doc.setTextColor(124, 58, 237);
+  doc.setTextColor(217, 119, 6);
   doc.setFontSize(8);
   doc.text(String(targetEvent.category || 'EVENT').toUpperCase(), 12, 31);
 

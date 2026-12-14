@@ -125,22 +125,22 @@ export default function EventMap({ events, onSelectEvent }) {
         bounds.push(coords);
         const icon = L.divIcon({
           className: 'evently-map-pin',
-          html: `<div style="width:28px;height:28px;border-radius:9999px;background:#7C3AED;border:3px solid #FFFFFF;box-shadow:0 4px 12px rgba(124,58,237,0.5);"></div>`,
+          html: `<div style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:#F59E0B;border:2px solid #FFFFFF;box-shadow:0 4px 12px rgba(245,158,11,0.45);"><div style="width:8px;height:8px;border-radius:9999px;background:#0E0F12;"></div></div>`,
           iconSize: [28, 28],
           iconAnchor: [14, 14],
         });
 
         const marker = L.marker(coords, { icon }).addTo(layer);
         const popupNode = document.createElement('div');
-        popupNode.style.minWidth = '200px';
+        popupNode.style.minWidth = '210px';
         popupNode.innerHTML = `
-          <div style="font-family:Plus Jakarta Sans,sans-serif;color:#0F172A;">
-            <p style="font-weight:700;font-size:14px;margin:0 0 4px 0;">${ev.name}</p>
-            <p style="font-size:12px;color:#475569;margin:0 0 4px 0;">${ev.venue}</p>
-            <p style="font-size:12px;font-weight:600;color:#5145F5;margin:0 0 8px 0;">₹${Number(
+          <div style="font-family:Plus Jakarta Sans,sans-serif;background:#16181D;color:#F8FAFC;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:10px;">
+            <p style="font-weight:700;font-size:14px;margin:0 0 4px 0;color:#FFFFFF;">${ev.name}</p>
+            <p style="font-size:12px;color:#94A3B8;margin:0 0 4px 0;">${ev.venue}</p>
+            <p style="font-size:12px;font-weight:600;color:#FBBF24;margin:0 0 8px 0;">₹${Number(
               ev.ticket_price
             ).toFixed(2)} • ${ev.seats_available} seats left</p>
-            <button type="button" data-book-event="${ev.id}" style="width:100%;padding:6px 10px;border:none;border-radius:9999px;background:#7C3AED;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">Book Tickets</button>
+            <button type="button" data-book-event="${ev.id}" style="width:100%;padding:6px 10px;border:none;border-radius:9999px;background:#F59E0B;color:#0E0F12;font-size:12px;font-weight:700;cursor:pointer;">Book Tickets</button>
           </div>
         `;
 
@@ -166,9 +166,9 @@ export default function EventMap({ events, onSelectEvent }) {
   }, [events, onSelectEvent]);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#131126] shadow-xl">
+    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#16181D] shadow-xl">
       {geocoding && (
-        <div className="absolute right-4 top-4 z-[400] rounded-full bg-[#131126]/90 px-3 py-1 text-xs font-semibold text-[#A78BFA] ring-1 ring-white/15">
+        <div className="absolute right-4 top-4 z-[400] rounded-full border border-white/10 bg-[#16181D]/90 px-3 py-1 text-xs font-semibold text-amber-400">
           Locating venues...
         </div>
       )}

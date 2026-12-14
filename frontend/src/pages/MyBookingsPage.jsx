@@ -168,7 +168,7 @@ export default function MyBookingsPage() {
     null;
 
   return (
-    <div className="min-h-screen bg-[#0B0914] text-white">
+    <div className="min-h-screen bg-[#0E0F12] text-white">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -182,7 +182,7 @@ export default function MyBookingsPage() {
             </p>
           </div>
 
-          <div className="inline-flex rounded-full border border-white/10 bg-[#131126] p-1">
+          <div className="inline-flex rounded-full border border-white/10 bg-[#16181D] p-1">
             {filterTabs.map((tab) => (
               <button
                 key={tab.key}
@@ -190,7 +190,7 @@ export default function MyBookingsPage() {
                 onClick={() => setActiveTab(tab.key)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   activeTab === tab.key
-                    ? 'bg-[#7C3AED] text-white shadow-sm'
+                    ? 'bg-[#F59E0B] text-[#0E0F12] shadow-sm'
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -221,7 +221,7 @@ export default function MyBookingsPage() {
             Loading your bookings...
           </div>
         ) : visibleBookings.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/15 bg-[#131126] py-12 text-center">
+          <div className="rounded-2xl border border-dashed border-white/15 bg-[#16181D] py-12 text-center">
             <Ticket className="mx-auto h-8 w-8 text-slate-500" />
             <p className="mt-3 text-sm text-slate-400">
               No bookings yet. Explore upcoming events to reserve your tickets.
@@ -246,20 +246,20 @@ export default function MyBookingsPage() {
 
             {selectedBooking && (
               <aside className="lg:col-span-1">
-                <div className="sticky top-24 overflow-hidden rounded-2xl border border-white/10 bg-[#131126] shadow-2xl">
-                  <div className="bg-gradient-to-r from-[#5B21B6] to-[#7C3AED] px-6 py-5 text-white">
+                <div className="sticky top-24 overflow-hidden rounded-2xl border border-white/10 bg-[#16181D] shadow-2xl">
+                  <div className="border-b border-white/10 bg-[#111215] px-6 py-5 text-white">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-base font-bold">
-                        <Ticket className="h-4 w-4" />
+                        <Ticket className="h-4 w-4 text-[#F59E0B]" />
                         <span>Evently</span>
                       </div>
-                      <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+                      <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-400">
                         Digital Pass
                       </span>
                     </div>
                   </div>
 
-                  <div className="relative mx-5 mt-5 overflow-hidden rounded-xl bg-[#1B1834]">
+                  <div className="relative mx-5 mt-5 overflow-hidden rounded-xl bg-[#1F222A]">
                     <img
                       src={getEventImage(selectedBooking.event)}
                       alt={`${selectedBooking.event.name} pass cover`}
@@ -273,8 +273,8 @@ export default function MyBookingsPage() {
                   </div>
 
                   <div className="relative border-b border-dashed border-white/15 px-6 py-4 text-center">
-                    <span className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full border border-white/10 bg-[#0B0914]" />
-                    <span className="absolute -bottom-3 -right-3 h-6 w-6 rounded-full border border-white/10 bg-[#0B0914]" />
+                    <span className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full border border-white/10 bg-[#0E0F12]" />
+                    <span className="absolute -bottom-3 -right-3 h-6 w-6 rounded-full border border-white/10 bg-[#0E0F12]" />
 
                     <p className="text-sm font-semibold text-white">
                       {`${selectedBooking.event.name} • ${formatEventDate(
@@ -283,12 +283,12 @@ export default function MyBookingsPage() {
                     </p>
                   </div>
 
-                  <div className="bg-[#0B0914]/40 px-6 py-6 text-center">
+                  <div className="bg-[#0E0F12]/40 px-6 py-6 text-center">
                     <DeterministicQrSvg bookingId={selectedBooking.id} />
                     <p className="mt-4 text-xs font-medium text-slate-400">
                       Booking ID
                     </p>
-                    <p className="font-mono text-sm font-bold text-[#A78BFA]">
+                    <p className="font-mono text-sm font-bold text-amber-400">
                       EVT-{selectedBooking.id}
                     </p>
                     {selectedBooking.status === 'confirmed' && (
@@ -296,7 +296,7 @@ export default function MyBookingsPage() {
                         type="button"
                         disabled={downloadingId === selectedBooking.id}
                         onClick={() => handleDownloadPdf(selectedBooking)}
-                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#6D28D9] disabled:opacity-50"
+                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F59E0B] px-4 py-2.5 text-xs font-bold text-[#0E0F12] transition hover:bg-[#D97706] disabled:opacity-50"
                       >
                         <Download className="h-3.5 w-3.5" />
                         <span>
