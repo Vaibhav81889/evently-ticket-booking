@@ -18,6 +18,7 @@ import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import EventCard from '../components/EventCard';
 import BookingModal from '../components/BookingModal';
+import PaymentGatewayModal from '../components/PaymentGatewayModal';
 import EventMap from '../components/EventMap';
 
 const FAVORITES_STORAGE_KEY = 'evently_favorites';
@@ -74,6 +75,7 @@ export default function EventsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const [checkoutData, setCheckoutData] = useState(null);
   const [confirmationMessage, setConfirmationMessage] = useState('');
 
   const loadUpcomingEvents = async () => {
@@ -182,7 +184,6 @@ export default function EventsPage() {
       )
     );
     setBookings((prev) => [booking, ...prev]);
-    setSelectedEvent(null);
     setConfirmationMessage(
       `Booking confirmed! ${booking.tickets} ticket(s) reserved for ₹${Number(
         booking.total_price
@@ -636,7 +637,18 @@ export default function EventsPage() {
       <BookingModal
         event={selectedEvent}
         onClose={() => setSelectedEvent(null)}
-        onBooked={handleBooked}
+        onProceedToPay={(ev, count) => {
+          setSelectedEvent(null);
+          setCheckoutData({ event: ev, tickets: count });
+        }}
+      />
+
+      <PaymentGatewayModal
+        isOpen={Boolean(checkoutData)}
+        event={checkoutData?.event}
+        tickets={checkoutData?.tickets || 1}
+        onClose={() => setCheckoutData(null)}
+        onBookingConfirmed={handleBooked}
       />
     </div>
   );

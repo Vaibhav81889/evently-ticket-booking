@@ -187,12 +187,26 @@ describe('Events Catalog, Search & Booking Flow', () => {
     await user.click(screen.getByRole('button', { name: /book tickets/i }));
 
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText(/₹75\.00/)).toBeInTheDocument();
+    expect(within(dialog).getAllByText(/₹75\.00/).length).toBeGreaterThan(0);
 
     await user.click(within(dialog).getByRole('button', { name: /increase tickets/i }));
-    expect(within(dialog).getByText(/₹150\.00/)).toBeInTheDocument();
+    expect(within(dialog).getAllByText(/₹150\.00/).length).toBeGreaterThan(0);
 
-    await user.click(within(dialog).getByRole('button', { name: /confirm booking/i }));
+    await user.click(
+      within(dialog).getByRole('button', { name: /proceed to pay/i })
+    );
+
+    const gateway = await screen.findByRole('dialog');
+    await user.click(
+      within(gateway).getByRole('button', { name: /pay ₹150\.00 securely/i })
+    );
+
+    expect(
+      await within(gateway).findByText(/ticket booked!/i)
+    ).toBeInTheDocument();
+    await user.click(
+      within(gateway).getByRole('button', { name: /close payment gateway/i })
+    );
 
     expect(
       await screen.findByText(/booking confirmed/i)
@@ -229,10 +243,16 @@ describe('Events Catalog, Search & Booking Flow', () => {
 
     await user.click(screen.getByRole('button', { name: /book tickets/i }));
     const dialog = await screen.findByRole('dialog');
-    await user.click(within(dialog).getByRole('button', { name: /confirm booking/i }));
+    await user.click(
+      within(dialog).getByRole('button', { name: /proceed to pay/i })
+    );
+    const gateway = await screen.findByRole('dialog');
+    await user.click(
+      within(gateway).getByRole('button', { name: /pay ₹75\.00 securely/i })
+    );
 
     expect(
-      await within(dialog).findByText(/not enough seats available/i)
+      await within(gateway).findByText(/not enough seats available/i)
     ).toBeInTheDocument();
   });
 });
