@@ -13,3 +13,31 @@ export function registerRequest(payload) {
     body: JSON.stringify(payload),
   });
 }
+
+export function signupSendOtp(payload) {
+  return apiRequest('/api/auth/signup/send-otp', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function signupVerifyOtp(payload) {
+  return apiRequest('/api/auth/signup/verify', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function forgotPasswordSendOtp(payload) {
+  return apiRequest('/api/auth/forgot-password/send-otp', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function forgotPasswordReset(payload) {
+  return apiRequest('/api/auth/forgot-password/reset', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}

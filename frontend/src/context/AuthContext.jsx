@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
-import { loginRequest, registerRequest } from '../api/auth';
+import { loginRequest, registerRequest, signupVerifyOtp } from '../api/auth';
 
 const TOKEN_KEY = 'evently_token';
 const USER_KEY = 'evently_user';
@@ -30,6 +30,15 @@ export function AuthProvider({ children }) {
 
   const register = async (payload) => {
     return registerRequest(payload);
+  };
+
+  const completeOtpSignup = async (payload) => {
+    const data = await signupVerifyOtp(payload);
+    localStorage.setItem(TOKEN_KEY, data.access_token);
+    localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+    setToken(data.access_token);
+    setUser(data.user);
+    return data.user;
   };
 
   const loginAsDemo = async () => {
@@ -67,6 +76,7 @@ export function AuthProvider({ children }) {
         isAuthenticated: Boolean(token && user),
         login,
         register,
+        completeOtpSignup,
         loginAsDemo,
         logout,
       }}

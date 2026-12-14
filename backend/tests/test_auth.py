@@ -280,3 +280,149 @@ def test_seed_admin_creates_hashed_admin_and_is_idempotent(db_session):
         {"email": "admin@evently.test"},
     ).scalar_one()
     assert count == 1
+
+
+def test_otp_signup_happy_path_and_login(client, db_session):
+    send_resp = client.post(
+        "/api/auth/signup/send-otp",
+        json={
+            "name": "OTP User",
+            "email": "OtpUser@Example.com",
+            "password": "OtpPassword123",
+        },
+    )
+    assert send_resp.status_code == 200
+    send_data = send_resp.json()
+    assert send_data["message"] == "OTP sent successfully"
+    assert send_data["expires_in_seconds"] == 300
+    demo_otp = send_data["demo_otp"]
+    assert len(demo_otp) == 6 and demo_otp.isdigit()
+
+    # Stored OTP must be hashed, not plaintext
+    code_hash = db_session.execute(
+        text("SELECT code_hash FROM otp_codes WHERE email = :email"),
+        {"email": "otpuser@example.com"},
+    ).scalar_one()
+    assert code_hash != demo_otp
+
+    verify_resp = client.post(
+        "/api/auth/signup/verify",
+        json={
+            "name": "OTP User",
+            "email": "otpuser@example.com",
+            "password": "OtpPassword123",
+            "otp": demo_otp,
+        },
+    )
+    assert verify_resp.status_code == 201
+    verify_data = verify_resp.json()
+    assert verify_data["token_type"] == "bearer"
+    assert verify_data["user"]["email"] == "otpuser@example.com"
+    assert verify_data["user"]["role"] == "user"
+
+    login_resp = client.post(
+        "/api/auth/login",
+        json={"email": "otpuser@example.com", "password": "OtpPassword123"},
+    )
+    assert login_resp.status_code == 200
+
+
+def test_otp_signup_rejects_invalid_and_expired_otp(client, db_session):
+    send_resp = client.post(
+        "/api/auth/signup/send-otp",
+        json={
+            "name": "Bad OTP",
+            "email": "badotp@example.com",
+            "password": "OtpPassword123",
+        },
+    )
+    assert send_resp.status_code == 200
+    demo_otp = send_resp.json()["demo_otp"]
+    wrong_otp = "000000" if demo_otp != "000000" else "999999"
+
+    wrong_resp = client.post(
+        "/api/auth/signup/verify",
+        json={
+            "name": "Bad OTP",
+            "email": "badotp@example.com",
+            "password": "OtpPassword123",
+            "otp": wrong_otp,
+        },
+    )
+    assert wrong_resp.status_code == 400
+
+    # Expire the OTP in DB
+    db_session.execute(
+        text("UPDATE otp_codes SET expires_at = :past WHERE email = :email"),
+        {
+            "past": datetime.now(timezone.utc) - timedelta(minutes=1),
+            "email": "badotp@example.com",
+        },
+    )
+    db_session.commit()
+
+    expired_resp = client.post(
+        "/api/auth/signup/verify",
+        json={
+            "name": "Bad OTP",
+            "email": "badotp@example.com",
+            "password": "OtpPassword123",
+            "otp": demo_otp,
+        },
+    )
+    assert expired_resp.status_code == 400
+
+
+def test_otp_signup_rejects_duplicate_email(client):
+    _register_user(client, email="existing@example.com")
+
+    resp = client.post(
+        "/api/auth/signup/send-otp",
+        json={
+            "name": "Dup User",
+            "email": "existing@example.com",
+            "password": "OtpPassword123",
+        },
+    )
+    assert resp.status_code == 409
+
+
+def test_forgot_password_otp_reset_flow(client):
+    _register_user(client, email="resetme@example.com", password="OldPassword123")
+
+    missing_resp = client.post(
+        "/api/auth/forgot-password/send-otp",
+        json={"email": "nobody@example.com"},
+    )
+    assert missing_resp.status_code == 404
+    assert missing_resp.json()["detail"] == "No account found with this email"
+
+    send_resp = client.post(
+        "/api/auth/forgot-password/send-otp",
+        json={"email": "ResetMe@Example.com"},
+    )
+    assert send_resp.status_code == 200
+    demo_otp = send_resp.json()["demo_otp"]
+
+    reset_resp = client.post(
+        "/api/auth/forgot-password/reset",
+        json={
+            "email": "resetme@example.com",
+            "otp": demo_otp,
+            "new_password": "NewPassword456",
+        },
+    )
+    assert reset_resp.status_code == 200
+    assert reset_resp.json()["message"] == "Password updated successfully"
+
+    old_login = client.post(
+        "/api/auth/login",
+        json={"email": "resetme@example.com", "password": "OldPassword123"},
+    )
+    assert old_login.status_code == 401
+
+    new_login = client.post(
+        "/api/auth/login",
+        json={"email": "resetme@example.com", "password": "NewPassword456"},
+    )
+    assert new_login.status_code == 200
