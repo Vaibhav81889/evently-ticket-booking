@@ -1,137 +1,107 @@
-# Evently — Full-Stack Event Ticket Booking System
+# Evently — Full-Stack Event Discovery & Ticket Booking Platform
 
-Evently is a full-stack event discovery, ticket booking, and admin inventory management platform built with **Test-Driven Development (TDD)** and **Clean Architecture (SOLID)** principles.
+**Live Application:** [https://evently-live.vercel.app/](https://evently-live.vercel.app/)  
+**Repository:** [https://github.com/Vaibhav81889/evently-ticket-booking](https://github.com/Vaibhav81889/evently-ticket-booking)
+
+Evently is a full-stack event discovery, seat reservation, and digital ticketing platform built with **FastAPI**, **PostgreSQL**, and **React (Vite + Tailwind CSS)**. Visitors can browse curated concerts, sports, conferences, and theatre events on a dark-mode Explore landing page, log in via modal authentication or one-click Demo Access, explore geocoded venues on an interactive OpenStreetMap view, reserve tickets with concurrency-safe seat locking, and download PDF e-tickets embedded with scannable QR codes.
+
+---
+
+## Key Features
+
+- **Public Explore Landing Page (`/`)**: Full-bleed dark-purple hero showcase, category browsing tiles, curated event rails, and one-click **Demo Login** access.
+- **Modal Authentication & Role-Based Access**: Centered Sign-In / Create Account modal dialog with password visibility toggle, JWT authentication, and protected user and admin routes.
+- **Personalized Discover Dashboard (`/events`)**: Live user activity counters (`My Bookings`, `Favorites`, `Upcoming`), multi-criteria search/category/price filtering, wishlist saving, and a **Grid / OpenStreetMap (Leaflet)** view switcher plotting event venues.
+- **Concurrency-Safe Ticket Booking & PDF QR Passes (`/bookings`)**: Transactional row-level database locking (`SELECT ... FOR UPDATE`) to prevent overselling, booking cancellation with automatic seat restoration, and client-side **PDF E-Ticket generation (`jsPDF` + `qrcode`)** with scannable entry QR codes.
+- **Admin Management Portal (`/admin`)**: Event creation, editing, deletion, seat capacity tracking, and platform-wide booking and revenue analytics in `₹`.
 
 ---
 
 ## Tech Stack
 
-- **Backend:** Python 3.11+, FastAPI (`backend/app/main.py`), SQLAlchemy 2.0, Pydantic v2, PyJWT, `bcrypt`
-- **Database:** Hosted Neon PostgreSQL (`psycopg2-binary`, `pool_pre_ping=True`, `NUMERIC(10, 2)` currency, UTC `TIMESTAMPTZ` timestamps)
-- **Frontend:** React 18, Vite 6, Tailwind CSS, React Router v6, Lucide React
-- **Testing:** `pytest` + `httpx` + `pytest-cov` (Backend), `vitest` + `jsdom` + `@testing-library/react` (Frontend)
-- **Deployment Target:** Vercel (`backend/` FastAPI serverless + `frontend/` Vite SPA with `frontend/vercel.json` fallback)
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, Vite, Tailwind CSS, React Router, Leaflet (OpenStreetMap), `jsPDF`, `qrcode` |
+| **Backend** | Python 3.12, FastAPI, SQLAlchemy, Pydantic, JWT (`python-jose`), `passlib` (bcrypt) |
+| **Database** | PostgreSQL (production) & SQLite (isolated test suite) |
+| **Testing** | `pytest` (87 backend tests) & `vitest` + React Testing Library (21 frontend tests) |
+| **Deployment** | Vercel (Frontend) & Render (Backend API) |
 
 ---
 
-## Key Engineering Highlights
+## Screenshots
 
-- **JWT Authentication & RBAC:** Stateless Bearer JWTs (`sub`, `role`, UTC `exp`) with `get_current_user` and `require_admin` FastAPI dependencies, plus an idempotent CLI admin seed script (`backend/scripts/seed_admin.py`).
-- **Concurrency-Safe Atomic Bookings & Cancellations:** Ticket reservations (`POST /api/events/{id}/book`), seat additions (`PATCH /api/events/{id}/seats`), and cancellations (`DELETE /api/bookings/{id}`) lock target rows with `SELECT ... FOR UPDATE` (`with_for_update()`) inside a single database transaction to prevent overselling or double-restoring seats.
-- **Historical Price Snapshotting:** Each booking stores `total_price = ticket_price * tickets` at booking time, so later admin price updates never alter past receipts.
-- **Strict Input Validation:** Pydantic `StrictInt` for `tickets` and `additional_seats` rejects booleans, floats, and numeric strings with `422 Unprocessable Entity`.
-- **Optional Event Imagery with Fallbacks:** Events support an optional `image_url` (`VARCHAR(500)`) across API responses and forms, falling back cleanly to curated category-matched photography in the UI.
+| Explore Landing Page | Sign-In & Register Modal |
+| :---: | :---: |
+| ![Explore Page](screenshots/explore.png) | ![Sign-In Modal](screenshots/signin-modal.png) |
 
----
+| Discover & OpenStreetMap View | My Bookings & PDF QR Pass |
+| :---: | :---: |
+| ![Discover Page](screenshots/discover-booking.png) | ![My Bookings](screenshots/my-bookings-qr.png) |
 
-## Project Structure
-
-```text
-evently-ticket-booking/
-├── backend/
-│   ├── app/
-│   │   ├── core/        # Settings, SQLAlchemy engine/session, JWT & bcrypt security
-│   │   ├── models/      # User, Event, Booking SQLAlchemy 2.0 models
-│   │   ├── schemas/     # Pydantic v2 request/response schemas
-│   │   ├── services/    # Business logic & transactional row-locking
-│   │   ├── routers/     # Thin FastAPI route handlers
-│   │   └── main.py      # FastAPI `app` entrypoint & CORS configuration
-│   ├── scripts/
-│   │   └── seed_admin.py
-│   ├── tests/           # 87 pytest integration & unit tests
-│   ├── .env.example
-│   ├── pyproject.toml
-│   └── requirements.txt
-└── frontend/
-    ├── src/
-    │   ├── api/         # Fetch client & domain API modules
-    │   ├── components/  # Navbar, Route Guards, EventCard, BookingModal, TicketCard, Modals
-    │   ├── context/     # AuthContext & localStorage session persistence
-    │   ├── pages/       # Login, Register, Events Discover, My Bookings, Admin Dashboard
-    │   ├── utils/       # Category-aware event image helper
-    │   └── __tests__/   # 21 Vitest + React Testing Library tests
-    ├── .env.example
-    ├── vercel.json
-    └── package.json
-```
+| Admin Dashboard | Automated Test Suite (108 Passing) |
+| :---: | :---: |
+| ![Admin Dashboard](screenshots/admin-dashboard.png) | ![Tests Passing](screenshots/tests-passing.png) |
 
 ---
 
-## Local Setup (Windows PowerShell)
+## Local Setup & Installation
 
-### 1. Backend Setup
+### 1. Backend (FastAPI)
 
-```powershell
+```bash
 cd backend
-Copy-Item .env.example .env
-# Edit backend/.env with your Neon DATABASE_URL, TEST_DATABASE_URL, and JWT_SECRET
-
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
+
 pip install -r requirements.txt
-```
-
-Seed an initial admin account (idempotent):
-
-```powershell
-python scripts/seed_admin.py --name "Evently Admin" --email "admin@example.com" --password "YourStrongPassword123"
-```
-
-Start the FastAPI development server:
-
-```powershell
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 2. Frontend Setup
+The API runs at `http://localhost:8000` with interactive OpenAPI docs at `http://localhost:8000/docs`.
 
-In a separate PowerShell terminal:
+### 2. Frontend (React + Vite)
 
-```powershell
+```bash
 cd frontend
-Copy-Item .env.example .env
 npm install
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173` and connects to `VITE_API_BASE_URL` (`http://localhost:8000`).
+The frontend runs at `http://localhost:5173`. Create `frontend/.env` with `VITE_API_URL=http://localhost:8000` when connecting to your local backend.
 
 ---
 
-## API Endpoint Summary
+## Automated Testing
 
-| Group | Method & Path | Auth / Role | Description |
-| :--- | :--- | :--- | :--- |
-| **Health** | `GET /api/health` | Public | Service health check (`{"status": "ok"}`) |
-| **Auth** | `POST /api/auth/register` | Public | Register a regular `user` account (`201 Created`) |
-| **Auth** | `POST /api/auth/login` | Public | Authenticate and receive JWT + user metadata |
-| **Auth** | `GET /api/auth/me` | Authenticated | Return the currently authenticated user |
-| **Events** | `GET /api/events` | Authenticated | List upcoming events ordered by `date_time` |
-| **Events** | `GET /api/events/search` | Authenticated | Filter by `name`, `venue`, `category`, date & price ranges |
-| **Events** | `POST /api/events` | Admin | Create a new event (enforces unique `event_code`) |
-| **Events** | `PUT /api/events/{event_id}` | Admin | Update an existing event |
-| **Events** | `DELETE /api/events/{event_id}` | Admin | Delete an event (`204 No Content`) |
-| **Events** | `PATCH /api/events/{event_id}/seats` | Admin | Atomically add seats (`{"additional_seats": N}`) |
-| **Bookings** | `POST /api/events/{event_id}/book` | Authenticated | Atomically reserve tickets & snapshot `total_price` |
-| **Bookings** | `GET /api/bookings/me` | Authenticated | List current user's bookings with event summary |
-| **Bookings** | `DELETE /api/bookings/{booking_id}` | Owner | Cancel an upcoming confirmed booking & restore seats |
-| **Admin** | `GET /api/bookings` | Admin | List all bookings with optional `event_id` & `status` filters |
+Evently includes **108 automated tests** covering authentication, role-based authorization, event CRUD, concurrent booking race conditions, seat restoration on cancellation, and frontend user flows:
+
+- **Backend (`pytest`)**: `87 passed`
+  ```bash
+  cd backend
+  pytest -v
+  ```
+- **Frontend (`vitest`)**: `21 passed`
+  ```bash
+  cd frontend
+  npm test
+  ```
 
 ---
 
-## Running Automated Tests (108 Total)
+## My AI Usage
 
-### Backend (`pytest` — 87 tests)
+### AI Tools Used
+- **Google Antigravity**: Used as the primary AI coding agent for codebase inspection, FastAPI backend scaffolding, React + Tailwind UI implementation, Leaflet/OpenStreetMap venue mapping, PDF + QR e-ticket generation, and automated test verification.
 
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-pytest
-```
+### How AI Was Used in the Workflow
+1. **Backend & Concurrency Design**: Prompted Antigravity to structure modular FastAPI routers, SQLAlchemy models, JWT dependencies, and atomic booking endpoints using `SELECT ... FOR UPDATE` row-level locking to prevent double-booking under concurrent requests.
+2. **Dark-Mode UI & Map Integration**: Used Antigravity to iteratively refine the dark-purple UI across Explore, the portal-rendered Sign-In/Register modal, the personalized Discover dashboard with an interactive OpenStreetMap (`Leaflet`) view, My Bookings, and the Admin Console.
+3. **Digital Ticketing & Regression Testing**: Added client-side PDF e-ticket generation (`jsPDF` + `qrcode`) and ran both the 87-test `pytest` suite and 21-test `vitest` suite after each update to verify zero regressions.
+4. **Prompt Logs**: Unedited AI session transcripts from Google Antigravity are stored in [`prompts/`](./prompts), and AI-assisted commits include `Co-authored-by:` trailers.
 
-### Frontend (`vitest` — 21 tests)
-
-```powershell
-cd frontend
-npm test
-```
+### Reflection & Human Oversight
+All generated code was inspected locally, tested across desktop and mobile viewports, and verified against edge cases including invalid credentials, unauthorized admin access, sold-out seat boundaries, and CORS configuration between Vercel and Render.
