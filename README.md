@@ -77,14 +77,14 @@ The frontend runs at `http://localhost:5173`. Create `frontend/.env` with `VITE_
 
 ## Automated Testing
 
-Evently includes **108 automated tests** covering authentication, role-based authorization, event CRUD, concurrent booking race conditions, seat restoration on cancellation, and frontend user flows:
+Evently includes **117 automated tests** covering authentication, role-based authorization, event CRUD, concurrent booking race conditions, seat restoration on cancellation, and frontend user flows:
 
-- **Backend (`pytest`)**: `87 passed`
+- **Backend (`pytest`)**: `91 passed`
   ```bash
   cd backend
   pytest -v
   ```
-- **Frontend (`vitest`)**: `21 passed`
+- **Frontend (`vitest`)**: `26 passed`
   ```bash
   cd frontend
   npm test
